@@ -1,0 +1,52 @@
+    /* PAGINA DI APERTURA: bosco sopra, accesso sotto */
+    .apertura { position:absolute; inset:0; z-index:45; display:flex; flex-direction:column; background:#F7F5F0; overflow:hidden; }
+    .apertura.hidden { display:none; }
+    .apertura-bosco { position:relative; flex:1 1 50%; min-height:0; overflow:hidden; background:#9CCBDD; }
+    .apertura-bosco svg { position:absolute; inset:0; width:100%; height:100%; display:block; }
+    .apertura-nome { position:absolute; left:24px; top:calc(18px + env(safe-area-inset-top)); margin:0; font-family:"Fraunces",serif; font-weight:600; font-size:40px; line-height:1; letter-spacing:-.02em; color:#213A2B; }
+    .apertura-accesso { flex:0 0 auto; min-height:50%; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; padding:20px 24px calc(20px + env(safe-area-inset-bottom)); }
+    .apertura-accesso h1, .apertura-accesso h2 { margin:0; font-family:"Fraunces",serif; font-weight:600; color:#2C4233; text-wrap:balance; }
+    .apertura-accesso h1 { font-size:27px; line-height:1.14; letter-spacing:-.012em; }
+    .apertura-accesso h2 { font-size:21px; line-height:1.2; }
+    .apertura-testo { margin:8px 0 22px; font-size:15px; line-height:1.45; color:#4F5E53; }
+    .ap-btn { display:flex; align-items:center; justify-content:center; gap:12px; width:100%; min-height:54px; border-radius:16px; font-size:16px; font-weight:600; transition:background-color .15s ease, transform .1s ease; }
+    .ap-btn:active { transform:scale(.985); }
+    .ap-google { background:#2C4233; color:#fff; }
+    .ap-google:hover { background:#38533F; }
+    .ap-g { display:grid; place-items:center; width:28px; height:28px; border-radius:50%; background:#fff; color:#2C4233; font-weight:700; font-size:16px; line-height:1; }
+    .ap-email { margin-top:10px; min-height:48px; background:transparent; color:#2C4233; box-shadow:inset 0 0 0 1.5px #B9C6B9; font-size:15px; }
+    .ap-email:hover { background:#EDF0E6; }
+    .ap-cambio { margin:14px 0 0; text-align:center; font-size:15px; color:#4F5E53; }
+    .ap-link { padding:10px 6px; margin:-10px 0; font-weight:700; color:#2C4233; text-decoration:underline; text-decoration-color:#9FB39F; text-underline-offset:3px; }
+    .ap-testata { display:flex; align-items:center; gap:8px; margin:0 0 14px -10px; }
+    .ap-indietro { display:grid; place-items:center; width:44px; height:44px; border-radius:50%; color:#2C4233; }
+    .ap-indietro:hover { background:#EDE8DF; }
+    .ap-campo { margin-bottom:12px; }
+    .ap-campo label { display:block; margin-bottom:5px; font-size:14px; font-weight:600; color:#2C4233; }
+    .ap-input { position:relative; }
+    .ap-input input { width:100%; height:48px; box-sizing:border-box; padding:0 14px; border:1.5px solid #B9C6B9; border-radius:13px; background:#fff; color:#1F2922; font-size:16px; user-select:text; -webkit-user-select:text; outline:none; }
+    .ap-input input:focus { border-color:#4A6B53; box-shadow:0 0 0 3px rgba(74,107,83,.18); }
+    .ap-input input[aria-invalid="true"] { border-color:#A8482A; }
+    .ap-mostra { position:absolute; right:4px; top:2px; height:44px; padding:0 12px; font-size:14px; font-weight:600; color:#4A6B53; }
+    .ap-errore { margin:5px 0 0; font-size:13.5px; line-height:1.35; color:#98401F; }
+    .ap-errore:empty { display:none; }
+    .apertura button:focus-visible { outline:3px solid #C87D55; outline-offset:2px; }
+    @media (max-height:700px) {
+      .apertura-accesso { padding-top:14px; padding-bottom:calc(14px + env(safe-area-inset-bottom)); }
+      .apertura-accesso h1 { font-size:23px; }
+      .apertura-testo { margin:5px 0 14px; font-size:14px; }
+      .apertura-nome { font-size:33px; top:calc(14px + env(safe-area-inset-top)); }
+      .ap-btn { min-height:50px; } .ap-email { min-height:46px; margin-top:8px; } .ap-cambio { margin-top:10px; }
+      .ap-testata { margin-bottom:6px; } .ap-campo { margin-bottom:9px; } .ap-input input { height:46px; }
+    }
+    /* Tastiera aperta: il nome lascia spazio al bosco */
+    @media (max-height:580px) { .apertura-nome { display:none; } }
+    @media (max-height:430px) { .apertura-accesso { justify-content:flex-start; overflow-y:auto; max-height:100%; } }
+    @media (prefers-reduced-motion: reduce) { .ap-btn { transition:none; } }
+    /* Schermi bassi: il pulsante "Avvia Pausa" deve restare sempre visibile */
+    @media (max-height:740px) {
+      #forest-sky-card { min-height:96px !important; }
+      #selector-prep-view { gap:6px; }
+      #selector-prep-view h2 { font-size:15px; }
+    }
+    @media (max-height:740px) { #pause-selector-card:has(#selector-prep-view:not(.hidden)) { flex:1 0 auto !important; padding:12px; } #forest-sky-card:has(~ #pause-selector-card #selector-prep-view:not(.hidden)) { flex:1 1 0% !important; } }

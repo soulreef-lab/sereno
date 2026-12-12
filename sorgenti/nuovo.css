@@ -1,0 +1,16 @@
+    /* NUOVE PAGINE */
+    .sorpresa-luce { border-radius:50%; padding:26px; background:radial-gradient(closest-side,#FFF6DC 0%,#F3DDA8 52%,rgba(243,221,168,0) 100%); }
+    .sorpresa-luce svg { animation:sorpresaArriva .9s cubic-bezier(.2,.9,.3,1.2) both; }
+    @keyframes sorpresaArriva { from { transform:translateY(36px) scale(.7); opacity:0 } to { transform:none; opacity:1 } }
+    .rituale-icona { font-size:22px }
+    .disegno-pieno { width:100%; height:100%; display:block }
+    .bioma-fila { display:flex; align-items:flex-end; gap:4px; flex:1 1 0; min-height:0; max-height:52px; margin-top:4px }
+    .bioma-fila svg { flex:1 1 0; min-width:0; height:100% }
+    .bioma-fila.futura { filter:blur(2px) grayscale(.5); opacity:.55 }
+    @media (min-height:760px) { .rituale-icona { font-size:34px } }
+    .pianeta-scena { position:absolute; inset:-8px; width:calc(100% + 16px); height:calc(100% + 16px); filter:blur(3.5px); }
+    .colore-scelto { outline:3px solid #2C4233; outline-offset:2px; }
+    #mandala-svg { touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+    #mandala-svg path { cursor:pointer; }
+    @media (max-height:700px) { .rituale-testo { display:none } .cerchia-disegno { max-height:70px } #progressi-rare { display:none } .sorpresa-luce svg { width:140px; height:140px } }
+    @media (prefers-reduced-motion:reduce) { .sorpresa-luce svg { animation:none } }

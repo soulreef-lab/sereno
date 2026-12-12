@@ -1,0 +1,110 @@
+    <!-- =================================================================== -->
+    <!-- SPECIE RARA TROVATA                                                 -->
+    <!-- =================================================================== -->
+    <div id="sorpresa-modal" role="dialog" aria-modal="true" aria-labelledby="sorpresa-nome" class="hidden absolute inset-0 bg-muschio text-crema flex flex-col items-center justify-between p-5 overflow-y-auto" style="z-index:60">
+      <p class="text-base font-semibold text-terracottaChiaro pt-3 text-center">Una sorpresa nel tuo bosco</p>
+      <div class="flex flex-col items-center text-center py-3">
+        <div id="sorpresa-disegno" class="sorpresa-luce"></div>
+        <h2 id="sorpresa-nome" class="font-serif text-3xl font-bold leading-tight mt-4"></h2>
+        <p id="sorpresa-sci" class="text-base italic text-crema/75 mt-1"></p>
+        <p id="sorpresa-bio" class="text-base leading-relaxed text-crema/90 mt-3 max-w-[300px]"></p>
+        <p id="sorpresa-dove" class="text-sm text-crema/70 mt-3"></p>
+      </div>
+      <div class="w-full space-y-2">
+        <button type="button" onclick="condividiSorpresa()" class="w-full py-3.5 rounded-2xl bg-terracotta hover:bg-terracottaChiaro text-white font-semibold text-base transition">Condividi la scoperta</button>
+        <button type="button" onclick="chiudiSorpresa()" class="w-full py-3 rounded-2xl bg-white/15 text-crema font-semibold text-base">Continua</button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SERENO PLUS (VENDITA NON ANCORA ATTIVA)                             -->
+    <!-- =================================================================== -->
+    <div id="plus-modal" role="dialog" aria-modal="true" aria-labelledby="plus-titolo" class="hidden absolute inset-0 bg-crema flex flex-col overflow-hidden" style="z-index:55">
+      <div class="flex items-center justify-between px-4 pt-4 shrink-0">
+        <button type="button" onclick="chiudiPlus()" class="text-sm font-semibold text-muschio bg-cremaScuro px-3.5 py-2 rounded-full">← Indietro</button>
+        <span class="text-sm font-bold text-terracotta bg-terracotta/10 px-3 py-1.5 rounded-full">In arrivo</span>
+      </div>
+      <div class="flex-1 overflow-y-auto px-4 pb-5 min-h-0">
+        <h2 id="plus-titolo" class="font-serif text-2xl font-bold text-muschio leading-tight mt-4">Sereno Plus</h2>
+        <p class="text-base text-testoTenue leading-snug mt-1">Il bosco cresce nell’app e anche fuori.</p>
+
+        <div class="bg-muschio text-crema rounded-3xl p-4 mt-4">
+          <div class="flex items-center gap-3">
+            <svg viewBox="0 0 64 64" width="72" height="72" class="shrink-0" aria-hidden="true">@@QUERCIA@@</svg>
+            <h3 class="font-serif text-xl font-bold leading-tight">Alberi veri, già compresi nel prezzo</h3>
+          </div>
+          <p class="text-base leading-relaxed mt-3">Una parte del tuo abbonamento finanzia alberi veri in un progetto di riforestazione. <strong>Con il piano annuale il primo è subito tuo.</strong> Gli altri arrivano uno ogni 25 ore di pausa, fino a 5 l’anno in tutto.</p>
+          <p class="text-sm leading-relaxed text-crema/80 mt-2">Con il piano mensile: uno ogni 25 ore, al massimo uno al mese e 5 l’anno. Di ogni albero vedrai specie, luogo e progetto.</p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-4 mt-3 shadow-card">
+          <h3 class="font-serif text-lg font-bold text-muschio">Con Plus hai anche</h3>
+          <ul class="text-base text-testoScuro leading-snug mt-2 space-y-2">
+            <li class="flex gap-2.5"><span aria-hidden="true">🪐</span><span>Gli esopianeti da far fiorire, aperti da subito</span></li>
+            <li class="flex gap-2.5"><span aria-hidden="true">🎧</span><span>Nuovi rituali, mandala e suoni</span></li>
+            <li class="flex gap-2.5"><span aria-hidden="true">📈</span><span>Lo storico completo dei tuoi progressi</span></li>
+          </ul>
+        </div>
+
+        <div class="rounded-3xl p-4 mt-3 bg-salvia/10">
+          <h3 class="font-serif text-lg font-bold text-muschio">Resta gratis per sempre</h3>
+          <p class="text-base text-testoScuro leading-relaxed mt-1">Scudo, pause, suoni, rituali di oggi, i 7 biomi della Terra, le specie rare e la Cerchia.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 mt-3">
+          <div class="bg-white rounded-2xl p-3 shadow-card text-center"><div class="font-serif text-xl font-bold text-muschio">29,99 €</div><div class="text-sm text-testoTenue">all’anno, primo albero subito</div></div>
+          <div class="bg-white rounded-2xl p-3 shadow-card text-center"><div class="font-serif text-xl font-bold text-muschio">3,99 €</div><div class="text-sm text-testoTenue">al mese</div></div>
+        </div>
+        <button type="button" disabled class="w-full py-3.5 rounded-2xl bg-cremaScuro text-testoTenue font-semibold text-base mt-3">Non ancora disponibile</button>
+        <p class="text-sm text-testoTenue leading-relaxed mt-2">I prezzi sono provvisori. Prima di ogni rinnovo riceverai un avviso e potrai disdire dal Profilo.</p>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- PROFILO E IMPOSTAZIONI                                              -->
+    <!-- =================================================================== -->
+    <div id="profilo-modal" role="dialog" aria-modal="true" aria-labelledby="profilo-titolo" class="hidden absolute inset-0 bg-crema flex flex-col overflow-hidden" style="z-index:50">
+      <div class="flex items-center px-4 pt-4 shrink-0">
+        <button type="button" onclick="chiudiProfilo()" class="text-sm font-semibold text-muschio bg-cremaScuro px-3.5 py-2 rounded-full">← Indietro</button>
+      </div>
+      <div class="flex-1 overflow-y-auto px-4 pb-5 min-h-0">
+        <h2 id="profilo-titolo" class="font-serif text-2xl font-bold text-muschio mt-4">Profilo</h2>
+        <p class="text-sm text-testoTenue leading-snug mt-1">Sereno v1.3, versione di prova. I dati restano su questo telefono.</p>
+
+        <div class="bg-white rounded-3xl shadow-card mt-4 divide-y divide-cremaScuro">
+          <button type="button" onclick="cambiaObiettivo()" class="w-full flex items-center justify-between gap-3 p-4 text-left">
+            <span class="min-w-0"><span class="block text-sm text-testoTenue">Il tuo obiettivo</span><span id="profilo-obiettivo" class="block text-base font-semibold text-muschio"></span></span>
+            <span class="text-sm font-semibold text-salvia shrink-0">Cambia</span>
+          </button>
+          <div class="flex items-center justify-between gap-3 p-4">
+            <span class="min-w-0"><span class="block text-sm text-testoTenue">Tempo per i social, al giorno</span><span id="profilo-limite" class="block text-base font-semibold text-muschio"></span></span>
+            <span class="flex gap-2 shrink-0">
+              <button type="button" onclick="cambiaLimite(-15)" aria-label="Meno tempo" class="w-11 h-11 rounded-full bg-cremaScuro text-muschio text-xl font-bold">−</button>
+              <button type="button" onclick="cambiaLimite(15)" aria-label="Più tempo" class="w-11 h-11 rounded-full bg-cremaScuro text-muschio text-xl font-bold">+</button>
+            </span>
+          </div>
+          <button type="button" onclick="apriPlus()" class="w-full flex items-center justify-between gap-3 p-4 text-left">
+            <span class="min-w-0"><span class="block text-base font-semibold text-muschio">Sereno Plus</span><span class="block text-sm text-testoTenue">Alberi veri ed esopianeti</span></span>
+            <span class="text-sm font-semibold text-terracotta shrink-0">In arrivo</span>
+          </button>
+        </div>
+
+        <h3 class="font-serif text-lg font-bold text-muschio mt-5">I tuoi dati</h3>
+        <div class="bg-white rounded-3xl shadow-card mt-2 divide-y divide-cremaScuro">
+          <button type="button" onclick="esportaDati()" class="w-full p-4 text-left text-base font-semibold text-muschio">Scarica i miei dati</button>
+          <button type="button" onclick="esciDalProfilo()" class="w-full p-4 text-left text-base font-semibold text-muschio">Esci</button>
+          <div class="p-4">
+            <button type="button" id="cancella-btn" onclick="chiediCancella(true)" class="w-full text-left text-base font-semibold" style="color:#98401F">Cancella tutto</button>
+            <div id="cancella-conferma" class="hidden">
+              <p class="text-base text-testoScuro leading-snug">Cancello bosco, specie e progressi da questo telefono. Non si può annullare.</p>
+              <div class="grid grid-cols-2 gap-2 mt-3">
+                <button type="button" onclick="chiediCancella(false)" class="py-3 rounded-2xl bg-cremaScuro text-muschio font-semibold text-base">Tieni tutto</button>
+                <button type="button" onclick="cancellaTutto()" class="py-3 rounded-2xl text-white font-semibold text-base" style="background:#98401F">Cancella</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="text-sm text-testoTenue leading-relaxed mt-4">L’informativa sulla privacy sarà qui prima della pubblicazione.</p>
+      </div>
+    </div>
+

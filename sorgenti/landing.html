@@ -1,0 +1,47 @@
+    <!-- =================================================================== -->
+    <!-- PRIMA PAGINA: BOSCO DELLA PIANURA FERTILE + REGISTRAZIONE / ACCESSO  -->
+    <!-- Ogni elemento della scena ha un suo id (pf-...) pronto per           -->
+    <!-- l'animazione di crescita accelerata che verrà aggiunta in seguito.   -->
+    <!-- =================================================================== -->
+    <div id="apertura" class="apertura">
+      <div class="apertura-bosco">
+        @@SCENA@@
+        <p class="apertura-nome">Sereno</p>
+      </div>
+
+      <div class="apertura-accesso">
+        <div id="ap-scelta">
+          <h1>Ogni pausa fa crescere il tuo bosco</h1>
+          <p class="apertura-testo">Metti via il telefono: piante e animali arrivano mentre non guardi.</p>
+          <button type="button" class="ap-btn ap-google" onclick="accediConGoogle()">
+            <span class="ap-g" aria-hidden="true">G</span><span id="ap-google-testo">Registrati con Google</span>
+          </button>
+          <button type="button" class="ap-btn ap-email" onclick="mostraAccessoEmail(true)"><span id="ap-email-testo">Registrati con l’email</span></button>
+          <p class="ap-cambio"><span id="ap-cambio-testo">Hai già un account?</span> <button type="button" id="ap-cambio-btn" class="ap-link" onclick="cambiaModoAccesso()">Accedi</button></p>
+        </div>
+
+        <form id="ap-form" class="hidden" novalidate onsubmit="inviaAccessoEmail(event)">
+          <div class="ap-testata">
+            <button type="button" class="ap-indietro" onclick="mostraAccessoEmail(false)" aria-label="Torna indietro">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <h2 id="ap-form-titolo">Registrati con l’email</h2>
+          </div>
+          <div class="ap-campo">
+            <label for="ap-email">Email</label>
+            <div class="ap-input"><input id="ap-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" aria-describedby="ap-email-errore"></div>
+            <p id="ap-email-errore" class="ap-errore" role="alert"></p>
+          </div>
+          <div class="ap-campo">
+            <label for="ap-password" id="ap-password-label">Password (almeno 8 caratteri)</label>
+            <div class="ap-input">
+              <input id="ap-password" type="password" autocomplete="new-password" aria-describedby="ap-password-errore" style="padding-right:92px">
+              <button type="button" id="ap-mostra" class="ap-mostra" onclick="mostraPassword()">Mostra</button>
+            </div>
+            <p id="ap-password-errore" class="ap-errore" role="alert"></p>
+          </div>
+          <button type="submit" id="ap-invia" class="ap-btn ap-google">Registrati</button>
+        </form>
+      </div>
+    </div>
+

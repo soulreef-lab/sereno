@@ -1,0 +1,2984 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sereno v1.0 — Benessere Digitale & Ecosistema Consapevole</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crema: '#F7F5F0',
+            cremaScuro: '#EDE8DF',
+            salvia: '#4A6B53',
+            salviaChiaro: '#6B8F74',
+            muschio: '#2C4233',
+            terracotta: '#C87D55',
+            terracottaChiaro: '#E2A482',
+            testoScuro: '#1F2922',
+            testoTenue: '#5A695E'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Fraunces"', 'serif']
+          },
+          boxShadow: {
+            soft: '0 8px 24px -4px rgba(44, 66, 51, 0.08)',
+            card: '0 2px 10px rgba(31, 41, 34, 0.05)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Layout 100% Zero-Scroll mobile-first (100dvh) */
+    html, body {
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      background-color: #E5E0D5;
+      color: #1F2922;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Transizione fluida fisarmonica tra Bosco e Selettore Pausa */
+    .accordion-panel {
+      transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Animazioni Botaniche e Fauna */
+    @keyframes sway {
+      0%, 100% { transform: rotate(-1.8deg); }
+      50% { transform: rotate(2.2deg); }
+    }
+    .plant-sway {
+      transform-origin: bottom center;
+      animation: sway 5.5s ease-in-out infinite;
+    }
+
+    @keyframes growBloom {
+      0% { transform: scale(0) translateY(12px); opacity: 0; }
+      75% { transform: scale(1.08) translateY(-2px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .plant-new {
+      transform-origin: bottom center;
+      animation: growBloom 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes breathPulse {
+      0%, 100% { transform: scale(0.88); opacity: 0.55; }
+      50% { transform: scale(1.12); opacity: 0.95; }
+    }
+    .breath-circle {
+      animation: breathPulse 8s ease-in-out infinite;
+    }
+
+    @keyframes flutter {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      33% { transform: translate(14px, -12px) rotate(10deg); }
+      66% { transform: translate(-10px, -18px) rotate(-8deg); }
+    }
+    .butterfly-fly {
+      animation: flutter 6.5s ease-in-out infinite;
+    }
+
+    @keyframes fireflyGlow {
+      0%, 100% { opacity: 0.2; transform: translateY(0); }
+      50% { opacity: 0.95; transform: translateY(-6px); }
+    }
+    .firefly {
+      animation: fireflyGlow 3.2s ease-in-out infinite;
+    }
+
+    /* Animazioni Atmosferiche GPU-light (Sole, Pioggia, Neve, Nebbia) */
+    @keyframes rainFall {
+      0% { transform: translate(0, -25px); opacity: 0; }
+      15% { opacity: 0.65; }
+      85% { opacity: 0.65; }
+      100% { transform: translate(-18px, 240px); opacity: 0; }
+    }
+    .rain-drop {
+      animation: rainFall 1.05s linear infinite;
+    }
+
+    @keyframes snowFall {
+      0% { transform: translate(0, -15px); opacity: 0; }
+      20% { opacity: 0.9; }
+      50% { transform: translate(8px, 110px); }
+      85% { opacity: 0.85; }
+      100% { transform: translate(-6px, 235px); opacity: 0; }
+    }
+    .snow-flake {
+      animation: snowFall 4.2s ease-in-out infinite;
+    }
+
+    @keyframes fogDrift {
+      0%, 100% { transform: translateX(-18px); }
+      50% { transform: translateX(22px); }
+    }
+    .fog-band {
+      animation: fogDrift 9s ease-in-out infinite;
+    }
+
+    @keyframes sunMote {
+      0%, 100% { transform: translate(0, 0) scale(0.9); opacity: 0.25; }
+      50% { transform: translate(6px, -10px) scale(1.25); opacity: 0.85; }
+    }
+    .sun-mote {
+      animation: sunMote 4.8s ease-in-out infinite;
+    }
+
+    /* Effetto Blur per specie future nell'Erbario */
+    .species-locked {
+      filter: blur(2.5px);
+      opacity: 0.5;
+      transition: all 0.4s ease;
+    }
+
+    .tab-view {
+      animation: fadeInTab 0.22s ease-out;
+    }
+    @keyframes fadeInTab {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased flex items-center justify-center">
+
+  <!-- CONTENITORE APP MOBILE ZERO-SCROLL (100dvh) -->
+  <div id="app-shell" class="w-full max-w-md h-[100dvh] bg-crema shadow-2xl relative flex flex-col justify-between overflow-hidden sm:border-x sm:border-cremaScuro">
+
+    <!-- TOAST NOTIFICHE GENTILI -->
+    <div id="toast-banner" class="fixed top-3 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2 w-[92%] max-w-sm">
+      <div class="bg-muschio text-crema px-3.5 py-2.5 rounded-2xl shadow-soft flex items-center gap-2.5 text-xs font-medium">
+        <span id="toast-icon">🌿</span>
+        <span id="toast-text" class="leading-tight">Azione completata con calma.</span>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- OVERLAY ONBOARDING INIZIALE (ZERO-SCROLL)                           -->
+    <!-- =================================================================== -->
+    <div id="onboarding-overlay" class="absolute inset-0 z-40 bg-crema flex flex-col justify-between p-4 overflow-hidden">
+      <div class="flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-xl bg-salvia flex items-center justify-center text-crema font-serif font-bold text-base">🍃</div>
+          <span class="font-serif font-semibold text-base text-muschio">Sereno <span class="text-[10px] font-sans font-bold text-terracotta">v1.0</span></span>
+        </div>
+        <button onclick="completeOnboarding(true)" class="text-[11px] font-medium text-testoTenue hover:text-muschio px-2.5 py-1 rounded-full bg-cremaScuro/70">
+          Salta intro →
+        </button>
+      </div>
+
+      <div class="flex-1 flex flex-col justify-evenly py-1 min-h-0">
+        <div>
+          <span class="inline-block text-[10px] font-semibold uppercase tracking-wider text-terracotta bg-terracotta/10 px-2.5 py-0.5 rounded-full mb-1">
+            Rigenera 7 Ecosistemi Reali
+          </span>
+          <h1 class="font-serif text-xl font-bold text-muschio leading-snug">
+            Accumula ore reali di quiete e scopri la flora e fauna di ogni bioma.
+          </h1>
+        </div>
+
+        <div class="bg-white p-3 rounded-2xl shadow-card space-y-1.5">
+          <label class="block text-[11px] font-semibold text-muschio">1. Qual è la tua intenzione principale?</label>
+          <div class="grid grid-cols-2 gap-1.5" id="onboarding-goals">
+            <button type="button" onclick="selectGoal(this, 'Ridurre i social')" class="goal-btn active-goal text-left p-2 rounded-xl border-2 border-salvia bg-salvia/10 text-[11px] font-semibold text-muschio">
+              📵 Meno social
+            </button>
+            <button type="button" onclick="selectGoal(this, 'Leggere di più')" class="goal-btn text-left p-2 rounded-xl border border-cremaScuro text-[11px] font-medium text-testoTenue">
+              📖 Leggere libri
+            </button>
+            <button type="button" onclick="selectGoal(this, 'Meditare e rilassarmi')" class="goal-btn text-left p-2 rounded-xl border border-cremaScuro text-[11px] font-medium text-testoTenue">
+              🧘‍♀️ Calma & Respiro
+            </button>
+            <button type="button" onclick="selectGoal(this, 'Dormire meglio')" class="goal-btn text-left p-2 rounded-xl border border-cremaScuro text-[11px] font-medium text-testoTenue">
+              🌙 Riposo serale
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white p-3 rounded-2xl shadow-card space-y-1">
+          <div class="flex justify-between items-center">
+            <label class="text-[11px] font-semibold text-muschio">2. Limite quotidiano app che distraggono</label>
+            <span id="onboarding-limit-label" class="text-xs font-bold text-terracotta">45 min</span>
+          </div>
+          <input id="onboarding-limit-slider" type="range" min="15" max="120" step="15" value="45"
+                 oninput="document.getElementById('onboarding-limit-label').textContent = this.value + ' min'"
+                 class="w-full accent-salvia cursor-pointer h-1.5 bg-cremaScuro rounded-lg" />
+        </div>
+
+        <div class="bg-white p-3 rounded-2xl shadow-card space-y-1.5">
+          <label class="block text-[11px] font-semibold text-muschio">3. Come ti senti in questo momento?</label>
+          <div class="flex justify-between gap-1.5" id="onboarding-moods">
+            <button type="button" onclick="selectOnboardingMood(this, 'Stanco', 2)" class="mood-ob-btn flex-1 py-1.5 rounded-xl border border-cremaScuro text-center text-base">😴<span class="block text-[9px] text-testoTenue">Stanco</span></button>
+            <button type="button" onclick="selectOnboardingMood(this, 'Sovraccarico', 2)" class="mood-ob-btn flex-1 py-1.5 rounded-xl border border-cremaScuro text-center text-base">🤯<span class="block text-[9px] text-testoTenue">Sovraccarico</span></button>
+            <button type="button" onclick="selectOnboardingMood(this, 'Calmo', 4)" class="mood-ob-btn flex-1 py-1.5 rounded-xl border-2 border-salvia bg-salvia/10 text-center text-base">😌<span class="block text-[9px] font-semibold text-muschio">Calmo</span></button>
+            <button type="button" onclick="selectOnboardingMood(this, 'Ispirato', 5)" class="mood-ob-btn flex-1 py-1.5 rounded-xl border border-cremaScuro text-center text-base">✨<span class="block text-[9px] text-testoTenue">Ispirato</span></button>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="completeOnboarding(false)" class="w-full py-3 rounded-2xl bg-salvia hover:bg-muschio text-crema font-semibold text-sm shadow-soft transition shrink-0">
+        Inizia dalla Pianura Fertile (4h) 🌱
+      </button>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- OVERLAY ERBARIO & FAUNA SPECIFICO PER OGNI HABITAT                  -->
+    <!-- =================================================================== -->
+    <div id="herbarium-modal" class="hidden absolute inset-0 z-50 bg-crema flex flex-col justify-between p-4 overflow-hidden">
+      <div class="flex items-center justify-between shrink-0">
+        <button onclick="closeHerbarium()" class="flex items-center gap-1.5 text-xs font-semibold text-muschio bg-cremaScuro px-3 py-1.5 rounded-full">
+          ← Bosco
+        </button>
+        <span class="text-[10px] font-bold uppercase tracking-wider text-salvia">Erbario & Fauna Reale</span>
+      </div>
+
+      <!-- Barra Orizzontale Icone Habitat (Selezionato + 3 Futuri + Tasti - / +) -->
+      <div class="bg-white p-2 rounded-2xl shadow-card border border-cremaScuro/70 shrink-0 my-1">
+        <div class="flex items-center justify-between gap-1">
+          <button id="herbarium-prev-btn" onclick="shiftHerbariumCarousel(-1)" class="w-7 h-9 rounded-xl bg-crema hover:bg-cremaScuro text-muschio font-bold text-sm flex items-center justify-center shrink-0 transition" title="Habitat precedenti">
+            −
+          </button>
+
+          <div id="herbarium-habitat-strip" class="flex-1 grid grid-cols-4 gap-1.5">
+            <!-- Popolato dinamicamente: 1 attivo/selezionato + 3 futuri in trasparenza -->
+          </div>
+
+          <button id="herbarium-next-btn" onclick="shiftHerbariumCarousel(1)" class="w-7 h-9 rounded-xl bg-salvia/15 hover:bg-salvia hover:text-white text-muschio font-bold text-sm flex items-center justify-center shrink-0 transition" title="Scorri prossimi habitat">
+            +
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between px-1 shrink-0">
+        <div>
+          <h2 id="herbarium-biome-title" class="font-serif text-base font-bold text-muschio leading-tight">Liv. 1 • Pianura Fertile</h2>
+          <p id="herbarium-biome-subtitle" class="text-[10px] text-testoTenue">Obiettivo: 4h 00m • 6 specie reali tipiche</p>
+        </div>
+        <span id="herbarium-unlocked-badge" class="text-[10px] font-bold bg-salvia/15 text-salvia px-2.5 py-1 rounded-full">2/6 scoperte</span>
+      </div>
+
+      <!-- Griglia 6 Specie Specifiche dell'Habitat (Nitide se sbloccate, Blur + Opacity se future) -->
+      <div id="herbarium-grid" class="flex-1 grid grid-cols-2 gap-2 py-1 min-h-0"></div>
+
+      <div id="herbarium-footer" class="bg-white p-2.5 rounded-2xl shadow-card flex items-center justify-between text-[10px] text-muschio shrink-0"></div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- OVERLAY DETTAGLIO ELEMENTO / SPECIE SELEZIONATA ("INFO")            -->
+    <!-- =================================================================== -->
+    <div id="plant-detail-modal" class="hidden absolute inset-0 z-50 bg-muschio/60 backdrop-blur-sm flex items-center justify-center p-5">
+      <div class="bg-crema w-full max-w-xs rounded-3xl p-4 shadow-2xl border border-cremaScuro space-y-3">
+        <div class="flex items-center justify-between">
+          <span id="detail-modal-stage" class="text-[10px] font-bold uppercase tracking-wider bg-salvia/15 text-salvia px-2.5 py-0.5 rounded-full">Flora • Liv. 1</span>
+          <button onclick="closePlantDetail()" class="w-7 h-7 rounded-full bg-cremaScuro text-muschio font-bold text-xs">✕</button>
+        </div>
+        <div class="flex items-center gap-3">
+          <div id="detail-modal-icon" class="w-12 h-12 rounded-2xl bg-white shadow-card flex items-center justify-center text-2xl">🌿</div>
+          <div>
+            <h3 id="detail-modal-title" class="font-serif text-base font-bold text-muschio">Muschio dei Prati</h3>
+            <p id="detail-modal-time" class="text-[10px] text-testoTenue">Sbloccato a 15m di pausa</p>
+          </div>
+        </div>
+        <div class="bg-white p-3 rounded-2xl shadow-card space-y-1">
+          <span class="text-[9px] font-bold uppercase tracking-wider text-terracotta block">Stadio Evolutivo & Origine</span>
+          <p id="detail-modal-origin" class="text-xs font-medium text-muschio leading-snug">Pausa consapevole lontano dai social.</p>
+        </div>
+        <p id="detail-modal-bio" class="text-[11px] text-testoTenue leading-relaxed">
+          Specie reale tipica di questo ecosistema.
+        </p>
+        <button onclick="closePlantDetail()" class="w-full py-2.5 rounded-xl bg-salvia text-crema font-semibold text-xs">
+          Chiudi Scheda
+        </button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- OVERLAY CARTOLINA FOTOGRAFICA & RESET NUOVO LIVELLO                 -->
+    <!-- =================================================================== -->
+    <div id="postcard-modal" class="hidden absolute inset-0 z-50 bg-muschio/95 backdrop-blur-md text-crema flex flex-col justify-between p-4 overflow-hidden">
+      <div class="flex items-center justify-between shrink-0">
+        <span class="text-[10px] font-bold uppercase tracking-widest text-terracottaChiaro">Ecosistema Completato!</span>
+        <span id="postcard-date-badge" class="text-[10px] bg-white/10 px-2.5 py-0.5 rounded-full">06 Dic 2026</span>
+      </div>
+
+      <div class="text-center shrink-0 my-1">
+        <h2 id="postcard-heading" class="font-serif text-xl font-bold leading-tight">Liv. 1 • Pianura Fertile</h2>
+        <p id="postcard-sub" class="text-[11px] text-crema/75 mt-0.5">Hai accumulato tutte le ore richieste per rigenerare questo habitat.</p>
+      </div>
+
+      <div class="bg-crema text-testoScuro p-2.5 rounded-3xl shadow-2xl space-y-2 shrink-0">
+        <div class="relative w-full h-40 rounded-2xl overflow-hidden border border-cremaScuro">
+          <canvas id="postcard-canvas" width="600" height="320" class="w-full h-full object-cover block"></canvas>
+        </div>
+        <div class="flex items-center justify-between px-1">
+          <div>
+            <div id="postcard-caption-title" class="font-serif text-xs font-bold text-muschio">Pianura Fertile • 100% Rigenerata</div>
+            <div id="postcard-caption-meta" class="text-[10px] text-testoTenue">4h 00m di quiete • Sereno v1.0</div>
+          </div>
+          <span class="text-lg">📸</span>
+        </div>
+      </div>
+
+      <div class="space-y-2 shrink-0 pt-1">
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="downloadPostcardPNG()" class="py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-crema font-semibold text-xs transition flex items-center justify-center gap-1.5">
+            <span>⬇️</span> Scarica Foto (PNG)
+          </button>
+          <button onclick="sharePostcardResult()" class="py-2.5 rounded-2xl bg-terracotta hover:bg-terracottaChiaro text-white font-semibold text-xs transition flex items-center justify-center gap-1.5">
+            <span>📤</span> Condividi Risultato
+          </button>
+        </div>
+
+        <button id="postcard-next-btn" onclick="startNextHabitatFromScratch()" class="w-full py-3 rounded-2xl bg-salvia hover:bg-salviaChiaro text-crema font-bold text-xs shadow-lg transition">
+          Inizia nuovo habitat da zero →
+        </button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- OVERLAY MAPPA CONQUISTA BIOMI & ESOPIANETI FUTURI                   -->
+    <!-- =================================================================== -->
+    <div id="biomes-modal" class="hidden absolute inset-0 z-40 bg-crema flex flex-col justify-between p-4 overflow-hidden">
+      <div class="flex items-center justify-between shrink-0">
+        <button onclick="closeBiomesModal()" class="flex items-center gap-1.5 text-xs font-semibold text-muschio bg-cremaScuro px-3 py-1.5 rounded-full">
+          ← Bosco
+        </button>
+        <span class="text-[10px] font-bold uppercase tracking-wider text-terracotta">Sfide ad Ore Cumulate</span>
+      </div>
+
+      <div class="flex-1 flex flex-col justify-evenly py-1 min-h-0">
+        <div>
+          <h2 class="font-serif text-lg font-bold text-muschio">7 Biomi Terrestri & Cosmo</h2>
+          <p class="text-[10px] text-testoTenue">Completa il monte ore di ciascun livello per conquistare il successivo.</p>
+        </div>
+
+        <div id="biomes-list-grid" class="grid grid-cols-2 gap-1.5"></div>
+      </div>
+
+      <div class="bg-muschio text-crema p-2.5 rounded-2xl shadow-card flex items-center justify-between shrink-0">
+        <div class="min-w-0 pr-2">
+          <div class="flex items-center gap-1.5">
+            <span class="text-sm">🪐</span>
+            <span class="text-[11px] font-bold text-terracottaChiaro truncate">Esopianeti Infiniti (Preview v2)</span>
+          </div>
+          <p class="text-[9px] text-crema/80 leading-tight mt-0.5">Flora bioluminescente e creature aliene da colonizzare oltre le 45 ore del Deserto.</p>
+        </div>
+        <span class="text-[9px] font-bold bg-white/15 px-2 py-1 rounded-full shrink-0">Plus</span>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- OVERLAY VISITA BOSCO AMICO (ZERO-SCROLL)                            -->
+    <!-- =================================================================== -->
+    <div id="friend-forest-modal" class="hidden absolute inset-0 z-40 bg-crema flex flex-col justify-between p-4 overflow-hidden">
+      <div class="flex items-center justify-between shrink-0">
+        <button onclick="closeFriendForest()" class="flex items-center gap-1.5 text-xs font-semibold text-muschio bg-cremaScuro px-3 py-1.5 rounded-full">
+          ← Cerchia
+        </button>
+        <span id="friend-modal-habitat-badge" class="text-[10px] font-bold uppercase tracking-wider text-salvia">Bioma: Brughiera</span>
+      </div>
+
+      <div class="bg-white rounded-2xl p-3 shadow-card flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div id="friend-modal-avatar" class="w-10 h-10 rounded-full bg-salvia/20 flex items-center justify-center font-serif font-bold text-muschio text-base">E</div>
+          <div>
+            <h2 id="friend-modal-name" class="font-serif text-base font-bold text-muschio">Ecosistema di Elena</h2>
+            <p id="friend-modal-status" class="text-[11px] text-testoTenue">Sta leggendo un libro • 11h 20m</p>
+          </div>
+        </div>
+        <div class="text-right">
+          <span id="friend-modal-streak" class="text-[11px] font-bold text-terracotta bg-terracotta/10 px-2 py-0.5 rounded-full">🔥 8 gg</span>
+        </div>
+      </div>
+
+      <div class="relative w-full flex-1 my-2 rounded-3xl overflow-hidden shadow-soft bg-gradient-to-b from-[#DCEAD8] via-[#EBF2E4] to-[#C9DEC3] border border-salvia/15 min-h-0">
+        <svg id="friend-forest-svg" viewBox="0 0 360 220" preserveAspectRatio="xMidYMax slice" class="w-full h-full block">
+          <circle cx="295" cy="42" r="24" fill="#FFFDF7" opacity="0.7" />
+          <path d="M0,158 Q95,134 190,152 T360,145 L360,220 L0,220 Z" fill="#B6D1B0" />
+          <path d="M0,174 Q120,156 245,172 T360,166 L360,220 L0,220 Z" fill="#8BB285" />
+          <path d="M0,192 Q180,178 360,192 L360,220 L0,220 Z" fill="#5D875E" />
+          <g id="friend-flora-layer"></g>
+        </svg>
+        <div class="absolute bottom-2 left-2.5 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-semibold text-muschio">
+          🌿 <span id="friend-tree-count">14</span> vite piantate
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-2.5 shadow-card shrink-0">
+        <h3 class="text-[10px] font-bold uppercase tracking-wider text-testoTenue mb-1.5">Ultime specie scoperte da <span id="friend-first-name">Elena</span></h3>
+        <div id="friend-recent-lives" class="grid grid-cols-3 gap-1.5"></div>
+      </div>
+
+      <div class="shrink-0 pt-1">
+        <button onclick="waterFriendForest()" class="w-full py-3 rounded-2xl bg-salvia hover:bg-muschio text-crema font-semibold text-xs shadow-soft transition flex items-center justify-center gap-2">
+          <span>💧 Invia brezza gentile & supporto al suo bosco</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- OVERLAY PLAYER PRATICA GUIDATA                                      -->
+    <!-- =================================================================== -->
+    <div id="guided-player-overlay" class="hidden absolute inset-0 z-40 bg-muschio text-crema flex flex-col justify-between p-5 overflow-hidden">
+      <div class="flex items-center justify-between shrink-0">
+        <span id="guided-category-badge" class="text-[10px] font-bold uppercase tracking-widest bg-white/15 px-3 py-1 rounded-full text-salviaChiaro">Meditazione</span>
+        <button onclick="closeGuidedPlayer()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm">✕</button>
+      </div>
+
+      <div class="flex-1 flex flex-col items-center justify-evenly text-center min-h-0">
+        <div>
+          <h2 id="guided-player-title" class="font-serif text-xl font-bold">Ancoraggio al Respiro</h2>
+          <p id="guided-player-subtitle" class="text-xs text-crema/70 mt-0.5">Centratura rapida</p>
+        </div>
+
+        <div class="relative w-32 h-32 flex items-center justify-center">
+          <div id="guided-pulse-ring" class="breath-circle absolute inset-0 rounded-full bg-salvia/40 border-2 border-salviaChiaro"></div>
+          <div class="relative z-10 text-center">
+            <div id="guided-timer-text" class="font-serif text-2xl font-bold">01:00</div>
+            <div id="guided-step-indicator" class="text-[10px] uppercase tracking-wider text-salviaChiaro mt-0.5">Fase 1 di 4</div>
+          </div>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-md p-3.5 rounded-2xl border border-white/10 max-w-xs">
+          <p id="guided-voice-prompt" class="font-serif text-sm leading-relaxed text-crema">
+            "Chiudi leggermente gli occhi..."
+          </p>
+        </div>
+
+        <div class="w-full max-w-xs bg-white/15 h-1.5 rounded-full overflow-hidden">
+          <div id="guided-progress-bar" class="bg-terracottaChiaro h-full w-0 transition-all duration-500"></div>
+        </div>
+      </div>
+
+      <div class="flex gap-2 shrink-0">
+        <button id="guided-play-pause-btn" onclick="toggleGuidedPlayback()" class="flex-1 py-3 rounded-2xl bg-white/15 hover:bg-white/25 font-semibold text-xs">
+          ⏸ Pausa Pratica
+        </button>
+        <button onclick="finishGuidedSessionEarly()" class="flex-1 py-3 rounded-2xl bg-terracotta hover:bg-terracottaChiaro text-white font-semibold text-xs shadow-lg">
+          ✓ Completa (+15m)
+        </button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- OVERLAY SCUDO PAUSA MINDFUL (ANTI-ASSUEFAZIONE DINAMICO)            -->
+    <!-- =================================================================== -->
+    <div id="mindful-shield-overlay" class="hidden absolute inset-0 z-40 bg-muschio/95 backdrop-blur-md text-crema flex flex-col justify-between p-5 text-center overflow-hidden">
+      <div class="flex justify-between items-center shrink-0">
+        <span class="text-[10px] font-bold uppercase tracking-widest text-salviaChiaro">Scudo Adattivo</span>
+        <span id="shield-app-badge" class="text-xs font-semibold bg-white/10 px-3 py-1 rounded-full">📸 Instagram</span>
+      </div>
+
+      <div class="flex-1 flex flex-col items-center justify-evenly min-h-0">
+        <div>
+          <h2 id="shield-dynamic-question" class="font-serif text-xl font-bold leading-snug">Fermati un istante.<br/>Cosa stai cercando davvero?</h2>
+          <p id="shield-dynamic-sub" class="text-xs text-crema/75 mt-1">Spesso apriamo i social per automatismo o stanchezza.</p>
+        </div>
+
+        <div class="relative w-28 h-28 flex items-center justify-center">
+          <div id="shield-breath-ring" class="breath-circle absolute inset-0 rounded-full bg-salvia/40 border-2 border-salviaChiaro"></div>
+          <div class="relative z-10 text-center">
+            <div id="shield-countdown" class="font-serif text-2xl font-bold">5</div>
+            <div id="shield-breath-label" class="text-[10px] uppercase tracking-wider text-salviaChiaro mt-0.5">Inspira...</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="shield-actions" class="space-y-2 opacity-40 pointer-events-none transition-opacity duration-500 shrink-0">
+        <button onclick="resolveShield('book')" class="w-full py-3 rounded-2xl bg-terracotta hover:bg-terracottaChiaro text-white font-semibold text-xs shadow-lg transition">
+          📖 Apri invece un Libro / Audiolibro
+        </button>
+        <button onclick="resolveShield('garden')" class="w-full py-2.5 rounded-2xl bg-salvia hover:bg-salviaChiaro text-crema font-semibold text-xs transition">
+          🌱 Torna al Bosco (+15m salvati)
+        </button>
+        <button onclick="resolveShield('proceed')" class="w-full py-1.5 text-[11px] text-crema/60 hover:text-crema transition">
+          Continua su <span id="shield-proceed-app-name">Instagram</span> (5 min)
+        </button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- HEADER SUPERIORE FISSO COMPATTATO                                   -->
+    <!-- =================================================================== -->
+    <header class="px-3.5 pt-2 pb-1 flex items-center justify-between bg-crema z-20 shrink-0">
+      <div class="flex items-center gap-1.5 min-w-0">
+        <div class="w-7 h-7 rounded-xl bg-salvia flex items-center justify-center text-crema text-sm shadow-sm shrink-0">🍃</div>
+        <button onclick="openBiomesModal()" class="flex items-center gap-1 bg-white px-2.5 py-1 rounded-full shadow-card text-[10px] font-bold text-muschio hover:bg-salvia/10 transition truncate">
+          <span id="header-biome-badge">Liv. 1 • Pianura</span>
+          <span class="text-salvia">▾</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="openHerbarium()" class="bg-white px-2.5 py-1 rounded-full shadow-card flex items-center gap-1 text-[10px] font-bold text-muschio hover:bg-salvia/10 transition">
+          <span>🌿 Erbario</span>
+        </button>
+        <button onclick="downloadAppHTML()" title="Scarica copia HTML v1.0 della web app" class="bg-white px-2.5 py-1 rounded-full shadow-card flex items-center gap-1 text-[10px] font-bold text-terracotta hover:bg-terracotta hover:text-white transition">
+          <span>Salva v1.0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- AREA CONTENUTO PRINCIPALE (ZERO-SCROLL VIEWPORT FIT)                -->
+    <!-- =================================================================== -->
+    <main class="flex-1 flex flex-col px-3.5 py-1 overflow-hidden min-h-0">
+
+      <!-- ================================================================= -->
+      <!-- TAB 1: BOSCO & SELETTORE PAUSA DINAMICO A FISARMONICA             -->
+      <!-- ================================================================= -->
+      <section id="tab-giardino" class="tab-view flex-1 flex flex-col justify-between gap-2 min-h-0">
+
+        <!-- 1. PANNELLO BOSCO VIVO (Striscia Panoramica ~28% in preparazione -> Espanso ~68% in sessione attiva) -->
+        <div id="forest-sky-card" style="flex: 0.30 1 0%;"
+             class="accordion-panel relative w-full rounded-3xl overflow-hidden shadow-soft bg-gradient-to-b from-[#6BB5E8] via-[#B4E0F7] to-[#E3F4FC] border border-salvia/15 flex flex-col justify-between min-h-[118px]">
+
+          <!-- Pillole Interattive Cielo: Progresso Specie/Ore a sinistra + Ora Circadiana & Meteo a destra -->
+          <div class="relative z-10 px-2.5 pt-2 flex items-center justify-between gap-1">
+            <button onclick="openBiomesModal()" class="bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-bold text-muschio shadow-sm flex items-center gap-1.5 hover:bg-white transition shrink-0">
+              <span>🌿 <span id="biome-species-counter">2</span>/6</span>
+              <span class="text-salvia font-semibold" id="biome-hours-progress-text">1h 30m / 4h</span>
+            </button>
+
+            <div class="flex items-center gap-1 min-w-0">
+              <button id="circadian-pill-btn" onclick="cycleTimePhaseManual()" title="Tocca per testare Alba, Giorno, Tramonto, Notte"
+                      class="bg-white/90 backdrop-blur-md px-2 py-1 rounded-full text-[9px] font-bold text-muschio shadow-sm hover:bg-white transition truncate">
+                ☀️ Giorno • 12:12
+              </button>
+              <button id="weather-pill-btn" onclick="cycleWeatherManual()" title="Tocca per testare Sereno, Pioggia, Neve, Nebbia"
+                      class="bg-white/90 backdrop-blur-md px-2 py-1 rounded-full text-[9px] font-bold text-muschio shadow-sm hover:bg-white transition shrink-0">
+                ☀️ Sereno
+              </button>
+            </div>
+          </div>
+
+          <!-- Scena SVG Ecosistema (Cielo, Colline, Manto Nevoso, Flora, Fauna & Effetti Meteo GPU) -->
+          <svg id="garden-svg" viewBox="0 0 360 225" preserveAspectRatio="xMidYMax slice" class="w-full h-full block flex-1">
+            <defs>
+              <linearGradient id="fogGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.05"/>
+                <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.65"/>
+                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.05"/>
+              </linearGradient>
+              <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.95"/>
+                <stop offset="60%" stop-color="#FDE68A" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#FDE68A" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Stelle & Lucciole (visibili di notte 22:00 - 06:00) -->
+            <g id="sky-stars" opacity="0">
+              <circle cx="42" cy="28" r="1.4" fill="#FFFDF7"/><circle cx="105" cy="18" r="1.7" fill="#FFFDF7"/>
+              <circle cx="178" cy="34" r="1.3" fill="#FFFDF7"/><circle cx="242" cy="20" r="1.6" fill="#FFFDF7"/>
+              <circle cx="328" cy="38" r="1.4" fill="#FFFDF7"/><circle cx="72" cy="54" r="1.1" fill="#FFFDF7"/>
+              <circle cx="80" cy="145" r="2.2" fill="#FEF08A" class="firefly"/>
+              <circle cx="215" cy="155" r="2.0" fill="#FEF08A" class="firefly" style="animation-delay: 1.1s"/>
+              <circle cx="290" cy="142" r="2.3" fill="#FEF08A" class="firefly" style="animation-delay: 2.0s"/>
+            </g>
+
+            <!-- Sole / Luna Falcata -->
+            <g id="celestial-group">
+              <circle id="sky-celestial-halo" cx="180" cy="42" r="38" fill="url(#sunGlow)" />
+              <circle id="sky-celestial" cx="180" cy="42" r="18" fill="#FFFBEB" />
+              <circle id="moon-crescent-mask" cx="188" cy="37" r="15" fill="#131E29" opacity="0" />
+            </g>
+
+            <!-- Colline Stratificate -->
+            <path id="hill-far" d="M0,152 Q85,126 175,146 T360,138 L360,225 L0,225 Z" fill="#B6D1B0" />
+            <path id="hill-mid" d="M0,170 Q120,152 240,168 T360,162 L360,225 L0,225 Z" fill="#8BB285" />
+            <path id="hill-near" d="M0,190 Q180,175 360,190 L360,225 L0,225 Z" fill="#5D875E" />
+
+            <!-- Manto Nevoso sulle colline (attivo solo quando meteo = 'snow') -->
+            <g id="snow-cap-layer" opacity="0">
+              <path d="M0,152 Q85,126 175,146 T360,138 L360,147 Q270,165 175,153 Q85,134 0,159 Z" fill="#FFFFFF" opacity="0.88" />
+              <path d="M0,170 Q120,152 240,168 T360,162 L360,170 Q240,175 120,159 Q55,165 0,176 Z" fill="#F8FAFC" opacity="0.92" />
+              <path d="M0,190 Q180,175 360,190 L360,197 Q180,182 0,197 Z" fill="#FFFFFF" opacity="0.95" />
+            </g>
+
+            <!-- Ruscello del bioma -->
+            <path id="habitat-water" d="M168,225 Q185,204 176,188 Q170,176 184,168" fill="none" stroke="#9EC5D1" stroke-width="5" stroke-linecap="round" opacity="0.75"/>
+
+            <!-- Elementi Botanici -->
+            <g id="garden-flora-layer"></g>
+
+            <!-- Fauna Reale Sbloccata nell'Habitat -->
+            <g id="forest-fauna-layer"></g>
+
+            <!-- Strato Effetti Meteo Dinamici -->
+            <g id="weather-effects-layer" pointer-events="none"></g>
+          </svg>
+
+          <!-- Barra Ispettore Elemento (visibile in modalità Bosco Espanso durante la pausa) -->
+          <div id="plant-inspector-bar" onclick="openSelectedPlantDetail()"
+               class="hidden relative z-10 mx-2.5 mb-2 bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-xl shadow-sm items-center justify-between text-[10px] cursor-pointer hover:bg-white transition">
+            <div id="selected-plant-info" class="text-muschio truncate">
+              <span class="font-bold text-salvia">Tarassaco Comune:</span> <span class="text-testoTenue">Tocca un elemento o premi Info</span>
+            </div>
+            <span class="bg-terracotta/15 text-terracotta font-bold px-2 py-0.5 rounded-full shrink-0 ml-1.5">Info ⓘ</span>
+          </div>
+        </div>
+
+        <!-- 2. SELETTORE DI PAUSA DINAMICO (Espanso ~56% in preparazione -> Barra compatta ~16% durante la pausa) -->
+        <div id="pause-selector-card" style="flex: 0.56 1 0%;"
+             class="accordion-panel bg-white rounded-3xl p-3.5 shadow-card border border-cremaScuro/70 flex flex-col justify-between min-h-0 overflow-hidden">
+
+          <!-- VISTA A: PREPARAZIONE PAUSA (Ampia, ariosa, zero sovrapposizioni) -->
+          <div id="selector-prep-view" class="flex-1 flex flex-col justify-between min-h-0 gap-2">
+            <!-- Intestazione Selettore + Barra Progresso Bioma -->
+            <div class="flex items-center justify-between gap-2 shrink-0">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-salvia block">Nuova Pausa Consapevole</span>
+                <h2 class="font-serif text-base font-bold text-muschio leading-tight">Prepara la tua disconnessione</h2>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button onclick="simulateAddPauseMinutes(15)" class="text-[10px] font-bold bg-salvia/15 hover:bg-salvia text-muschio hover:text-white px-2 py-1 rounded-lg transition" title="Simula +15 minuti">
+                  +15m 🌱
+                </button>
+                <button onclick="simulateAddPauseMinutes(60)" class="text-[10px] font-bold bg-terracotta/15 hover:bg-terracotta text-terracotta hover:text-white px-2 py-1 rounded-lg transition" title="Simula +1 ora">
+                  +1h ⚡
+                </button>
+              </div>
+            </div>
+
+            <!-- Quadrante Centrale Durata & Progresso Scoperta -->
+            <div class="bg-crema/80 rounded-2xl p-2.5 border border-cremaScuro/70 flex items-center justify-between gap-3 shrink-0">
+              <div class="flex items-center gap-2.5">
+                <div class="w-12 h-12 rounded-2xl bg-white shadow-card flex items-center justify-center border border-salvia/20">
+                  <span id="prep-timer-display" class="font-serif text-lg font-bold text-muschio">15m</span>
+                </div>
+                <div>
+                  <span class="text-[10px] font-bold text-muschio block">Durata selezionata</span>
+                  <span id="prep-biome-hint" class="text-[10px] text-testoTenue block">Scoperta bioma: 38% completato</span>
+                  <div class="w-28 h-1.5 bg-cremaScuro rounded-full mt-1 overflow-hidden">
+                    <div id="biome-discovery-bar" class="h-full bg-salvia transition-all duration-500" style="width: 38%"></div>
+                  </div>
+                </div>
+              </div>
+              <span id="prep-selected-tag-badge" class="text-[10px] font-bold bg-salvia/15 text-salvia px-2.5 py-1 rounded-full shrink-0">
+                📖 Lettura
+              </span>
+            </div>
+
+            <!-- Griglia Durate Ben Distanziate (6 opzioni: 5m, 15m, 30m, 1h, 3h, 24h) -->
+            <div class="shrink-0">
+              <span class="text-[9px] font-bold uppercase tracking-wider text-testoTenue mb-1 block">1. Scegli la durata della pausa</span>
+              <div class="grid grid-cols-6 gap-1.5" id="duration-pills-grid">
+                <button onclick="setQuickTimer(5, this)" class="dur-btn py-1.5 rounded-xl bg-crema hover:bg-salvia/15 text-[11px] font-semibold text-muschio transition">5m</button>
+                <button onclick="setQuickTimer(15, this)" class="dur-btn active-dur py-1.5 rounded-xl bg-salvia text-white text-[11px] font-bold shadow-sm transition">15m</button>
+                <button onclick="setQuickTimer(30, this)" class="dur-btn py-1.5 rounded-xl bg-crema hover:bg-salvia/15 text-[11px] font-semibold text-muschio transition">30m</button>
+                <button onclick="setQuickTimer(60, this)" class="dur-btn py-1.5 rounded-xl bg-crema hover:bg-salvia/15 text-[11px] font-semibold text-muschio transition">1h</button>
+                <button onclick="setQuickTimer(180, this)" class="dur-btn py-1.5 rounded-xl bg-crema hover:bg-terracotta/15 text-[11px] font-semibold text-terracotta transition">3h</button>
+                <button onclick="setQuickTimer(1440, this)" class="dur-btn py-1.5 rounded-xl bg-crema hover:bg-terracotta/15 text-[11px] font-semibold text-terracotta transition">24h</button>
+              </div>
+            </div>
+
+            <!-- Griglia Tag di Intenzione Reale (4 opzioni ben spaziate) -->
+            <div class="shrink-0">
+              <span class="text-[9px] font-bold uppercase tracking-wider text-testoTenue mb-1 block">2. Cosa farai lontano dal telefono?</span>
+              <div class="grid grid-cols-4 gap-1.5" id="session-tags-row">
+                <button onclick="selectSessionTag('Lettura', '📖', this)" class="tag-btn active-tag py-1.5 px-1 rounded-xl bg-salvia text-white text-[10px] font-bold text-center truncate transition">📖 Lettura</button>
+                <button onclick="selectSessionTag('Studio', '🎯', this)" class="tag-btn py-1.5 px-1 rounded-xl bg-crema text-testoTenue text-[10px] font-semibold text-center truncate transition">🎯 Studio</button>
+                <button onclick="selectSessionTag('Riposo', '🌿', this)" class="tag-btn py-1.5 px-1 rounded-xl bg-crema text-testoTenue text-[10px] font-semibold text-center truncate transition">🌿 Riposo</button>
+                <button onclick="selectSessionTag('Natura', '🚶', this)" class="tag-btn py-1.5 px-1 rounded-xl bg-crema text-testoTenue text-[10px] font-semibold text-center truncate transition">🚶 Natura</button>
+              </div>
+            </div>
+
+            <!-- Pulsante Principale Grande Avvia Pausa -->
+            <button id="start-pause-main-btn" onclick="startPauseSession()" class="w-full py-3 rounded-2xl bg-salvia hover:bg-muschio text-crema font-bold text-sm shadow-soft transition flex items-center justify-center gap-2 shrink-0">
+              <span>▶ Avvia Pausa e Coltiva il Bosco</span>
+            </button>
+          </div>
+
+          <!-- VISTA B: SESSIONE ATTIVA COMPATTA (Quando la pausa è in corso e il Bosco è espanso) -->
+          <div id="selector-active-view" class="hidden flex-1 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="relative w-11 h-11 flex items-center justify-center shrink-0">
+                <div class="breath-circle absolute inset-0 rounded-full bg-salvia/25 border-2 border-salvia"></div>
+                <span id="active-timer-display" class="relative z-10 font-serif text-xs font-bold text-muschio">15:00</span>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-bold text-salvia uppercase tracking-wider">Pausa in corso</span>
+                  <span id="active-session-tag-pill" class="text-[9px] font-bold bg-crema px-1.5 py-0.5 rounded text-muschio">📖 Lettura</span>
+                </div>
+                <p class="text-[10px] text-testoTenue truncate mt-0.5">Il tuo ecosistema sta crescendo in silenzio...</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="active-pause-resume-btn" onclick="togglePauseResumeActive()" class="px-2.5 py-2 rounded-xl bg-cremaScuro text-muschio font-bold text-[11px] hover:bg-salvia/20 transition">
+                ⏸
+              </button>
+              <button onclick="completeActiveSessionNow()" class="px-2.5 py-2 rounded-xl bg-terracotta text-white font-bold text-[10px] shadow-sm hover:bg-terracottaChiaro transition" title="Completa ora e accredita il tempo">
+                ✓ Finisci
+              </button>
+              <button onclick="cancelActiveSession()" class="px-2.5 py-2 rounded-xl bg-crema text-testoTenue font-bold text-[11px] hover:text-muschio transition" title="Annulla e torna al selettore">
+                ✕
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 3. BARRA 6 PAESAGGI SONORI AMBIENTALI (Sempre visibile in basso) -->
+        <div class="bg-white rounded-2xl px-2.5 py-1.5 shadow-card border border-cremaScuro/60 shrink-0">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[9px] font-bold uppercase tracking-wider text-muschio">Suoni Ambientali</span>
+            <span id="sound-status-label" class="text-[9px] font-semibold text-testoTenue">Spento</span>
+          </div>
+          <div class="grid grid-cols-3 gap-1">
+            <button onclick="selectSound('rain', this)" class="sound-pill py-1 px-1.5 rounded-lg bg-crema text-testoTenue text-[10px] font-medium border border-transparent truncate">🌧️ Pioggia</button>
+            <button onclick="selectSound('wind', this)" class="sound-pill py-1 px-1.5 rounded-lg bg-crema text-testoTenue text-[10px] font-medium border border-transparent truncate">🍃 Vento</button>
+            <button onclick="selectSound('stream', this)" class="sound-pill py-1 px-1.5 rounded-lg bg-crema text-testoTenue text-[10px] font-medium border border-transparent truncate">🏞️ Ruscello</button>
+            <button onclick="selectSound('fire', this)" class="sound-pill py-1 px-1.5 rounded-lg bg-crema text-testoTenue text-[10px] font-medium border border-transparent truncate">🔥 Camino</button>
+            <button onclick="selectSound('night', this)" class="sound-pill py-1 px-1.5 rounded-lg bg-crema text-testoTenue text-[10px] font-medium border border-transparent truncate">🦗 Notte</button>
+            <button onclick="selectSound('chimes', this)" class="sound-pill py-1 px-1.5 rounded-lg bg-crema text-testoTenue text-[10px] font-medium border border-transparent truncate">🔔 432Hz</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 2: PRATICHE GUIDATE (MEDITAZIONE & RILASSAMENTO - ZERO-SCROLL)-->
+      <!-- ================================================================= -->
+      <section id="tab-pratiche" class="tab-view hidden flex-1 flex flex-col justify-between gap-2 min-h-0">
+        <div class="flex items-center justify-between shrink-0">
+          <div>
+            <h2 class="font-serif text-xl font-bold text-muschio">Pratiche Guidate</h2>
+            <p class="text-[11px] text-testoTenue">Meditazione e rilassamento guidato passo-passo.</p>
+          </div>
+          <span class="text-[10px] font-bold bg-salvia/15 text-salvia px-2.5 py-1 rounded-full">+15m bioma</span>
+        </div>
+
+        <div class="flex-1 flex flex-col justify-center min-h-0">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-salvia mb-1.5 block">🧘‍♀️ Meditazione Consapevole</span>
+          <div class="grid grid-cols-2 gap-2.5 h-full max-h-[155px]">
+            <div onclick="startGuidedPractice('anchor')" class="bg-white p-3 rounded-2xl shadow-card border border-cremaScuro/60 flex flex-col justify-between cursor-pointer active:scale-[0.98] transition">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="text-lg">🌬️</span>
+                  <span class="text-[9px] font-bold text-salvia bg-salvia/10 px-1.5 py-0.5 rounded-full">3 min</span>
+                </div>
+                <h3 class="font-serif font-bold text-sm text-muschio mt-1.5 leading-tight">Ancoraggio al Respiro</h3>
+                <p class="text-[10px] text-testoTenue mt-1 line-clamp-2">Rallenta il flusso mentale prima di cedere ai social.</p>
+              </div>
+              <span class="text-[10px] font-bold text-salvia">Avvia →</span>
+            </div>
+
+            <div onclick="startGuidedPractice('forest_grounding')" class="bg-white p-3 rounded-2xl shadow-card border border-cremaScuro/60 flex flex-col justify-between cursor-pointer active:scale-[0.98] transition">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="text-lg">🌲</span>
+                  <span class="text-[9px] font-bold text-salvia bg-salvia/10 px-1.5 py-0.5 rounded-full">5 min</span>
+                </div>
+                <h3 class="font-serif font-bold text-sm text-muschio mt-1.5 leading-tight">Radicamento nel Bosco</h3>
+                <p class="text-[10px] text-testoTenue mt-1 line-clamp-2">Visualizzazione immersiva tra alberi secolari.</p>
+              </div>
+              <span class="text-[10px] font-bold text-salvia">Avvia →</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex-1 flex flex-col justify-center min-h-0">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-terracotta mb-1.5 block">🌿 Rilassamento Guidato</span>
+          <div class="grid grid-cols-2 gap-2.5 h-full max-h-[155px]">
+            <div onclick="startGuidedPractice('body_scan')" class="bg-white p-3 rounded-2xl shadow-card border border-cremaScuro/60 flex flex-col justify-between cursor-pointer active:scale-[0.98] transition">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="text-lg">✨</span>
+                  <span class="text-[9px] font-bold text-terracotta bg-terracotta/10 px-1.5 py-0.5 rounded-full">4 min</span>
+                </div>
+                <h3 class="font-serif font-bold text-sm text-muschio mt-1.5 leading-tight">Body Scan & Occhi</h3>
+                <p class="text-[10px] text-testoTenue mt-1 line-clamp-2">Sciogli spalle, collo e affaticamento da schermo.</p>
+              </div>
+              <span class="text-[10px] font-bold text-terracotta">Avvia →</span>
+            </div>
+
+            <div onclick="startGuidedPractice('evening_release')" class="bg-white p-3 rounded-2xl shadow-card border border-cremaScuro/60 flex flex-col justify-between cursor-pointer active:scale-[0.98] transition">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="text-lg">🌙</span>
+                  <span class="text-[9px] font-bold text-terracotta bg-terracotta/10 px-1.5 py-0.5 rounded-full">5 min</span>
+                </div>
+                <h3 class="font-serif font-bold text-sm text-muschio mt-1.5 leading-tight">Distensione 4-7-8</h3>
+                <p class="text-[10px] text-testoTenue mt-1 line-clamp-2">Rallenta il battito cardiaco prima di dormire.</p>
+              </div>
+              <span class="text-[10px] font-bold text-terracotta">Avvia →</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-muschio text-crema rounded-2xl p-3 shadow-soft flex items-center justify-between shrink-0">
+          <div>
+            <span class="text-[9px] font-bold uppercase tracking-wider text-salviaChiaro">Emergenza Sovraccarico</span>
+            <div class="font-serif text-sm font-bold">Reset Silenzioso (60 sec)</div>
+          </div>
+          <button onclick="startGuidedPractice('quick_reset')" class="px-3.5 py-2 rounded-xl bg-terracotta hover:bg-terracottaChiaro text-white font-semibold text-xs shadow-sm transition">
+            Inizia ora
+          </button>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 3: RIFUGIO LETTURA & AUDIOLIBRI (ZERO-SCROLL FIT)             -->
+      <!-- ================================================================= -->
+      <section id="tab-lettura" class="tab-view hidden flex-1 flex flex-col justify-between gap-2 min-h-0">
+        <div class="flex items-center justify-between shrink-0">
+          <div>
+            <h2 class="font-serif text-xl font-bold text-muschio">Rifugio Lettura</h2>
+            <p class="text-[10px] text-testoTenue">Invece dei social: libri e audiolibri.</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="toggleReadingAmbientAudio()" id="reading-audio-btn" class="px-2 py-1.5 rounded-xl bg-salvia/15 text-muschio text-[10px] font-bold hover:bg-salvia hover:text-white transition">
+              🌧️ Pioggia
+            </button>
+            <div class="bg-cremaScuro/80 p-0.5 rounded-xl flex gap-0.5">
+              <button onclick="switchReadingMode('read', this)" class="read-mode-tab px-2.5 py-1.5 rounded-lg bg-white text-muschio font-bold text-[11px] shadow-sm transition">
+                📖 Leggi
+              </button>
+              <button onclick="switchReadingMode('audio', this)" class="read-mode-tab px-2.5 py-1.5 rounded-lg text-testoTenue font-semibold text-[11px] transition">
+                🎧 Ascolta
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="reading-view-read" class="flex-1 flex flex-col justify-between gap-2 min-h-0">
+          <div class="bg-white rounded-3xl p-3.5 shadow-card border border-cremaScuro/60 flex-1 flex flex-col justify-between min-h-0">
+            <div class="flex items-center justify-between shrink-0">
+              <span class="text-[9px] font-bold uppercase tracking-wider text-terracotta bg-terracotta/10 px-2 py-0.5 rounded-full">Estratto Breve</span>
+              <div class="flex gap-1">
+                <button onclick="loadBookExcerpt(0)" class="excerpt-btn text-[10px] font-bold px-2 py-0.5 rounded-md bg-salvia text-white">Walden</button>
+                <button onclick="loadBookExcerpt(1)" class="excerpt-btn text-[10px] font-medium px-2 py-0.5 rounded-md bg-crema text-testoTenue">Marco Aurelio</button>
+              </div>
+            </div>
+
+            <div class="my-auto py-1">
+              <h3 id="book-excerpt-title" class="font-serif text-base font-bold text-muschio">Walden — Vita nei boschi</h3>
+              <p id="book-excerpt-author" class="text-[10px] text-testoTenue mb-2">Henry David Thoreau</p>
+              <p id="book-excerpt-text" class="font-serif text-xs leading-relaxed text-testoScuro bg-crema/70 p-3 rounded-2xl border border-cremaScuro/50">
+                "Andai nei boschi perché desideravo vivere con saggezza, per affrontare solo i fatti essenziali della vita, e per vedere se non fossi capace di imparare quanto essa aveva da insegnarmi, e per non scoprire, in punto di morte, che non ero vissuto."
+              </p>
+            </div>
+
+            <button onclick="completeReadingExcerpt()" class="w-full py-2.5 rounded-2xl bg-salvia hover:bg-muschio text-crema font-semibold text-xs transition shrink-0">
+              ✓ Ho letto con calma (+15m nel Bosco 🌱)
+            </button>
+          </div>
+
+          <div class="bg-white rounded-2xl p-3 shadow-card border border-cremaScuro/60 flex items-center justify-between shrink-0">
+            <div>
+              <span class="text-[9px] font-bold uppercase tracking-wider text-salvia block">Il tuo libro cartaceo</span>
+              <span class="font-serif text-sm font-bold text-muschio"><span id="book-pages-count">84</span> pagine lette</span>
+            </div>
+            <button onclick="logPaperBookPages()" class="px-3 py-2 rounded-xl bg-terracotta/15 hover:bg-terracotta text-terracotta hover:text-white font-bold text-xs transition">
+              +10 Pagine (+20m) 📖
+            </button>
+          </div>
+        </div>
+
+        <div id="reading-view-audio" class="hidden flex-1 flex flex-col justify-between gap-2 min-h-0">
+          <div class="bg-muschio text-crema rounded-3xl p-3.5 shadow-soft flex-1 flex flex-col justify-between min-h-0">
+            <div class="flex items-center justify-between">
+              <span class="text-[9px] font-bold uppercase tracking-wider text-salviaChiaro">Audiolibro Rilassante</span>
+              <span class="text-[10px] bg-white/10 px-2 py-0.5 rounded-full">Voce Italiana</span>
+            </div>
+
+            <div class="flex items-center gap-3 my-auto">
+              <div class="w-12 h-12 rounded-2xl bg-terracotta/25 border border-terracottaChiaro/30 flex items-center justify-center text-2xl shrink-0">
+                🎧
+              </div>
+              <div class="min-w-0">
+                <h3 id="audiobook-title" class="font-serif text-base font-bold leading-tight truncate">Il Sentiero del Silenzio</h3>
+                <p id="audiobook-chapter" class="text-[11px] text-crema/70 mt-0.5">Cap. 1 • La quiete del mattino</p>
+              </div>
+            </div>
+
+            <div class="bg-white/10 p-2.5 rounded-xl text-[11px] font-serif text-crema/90 leading-snug line-clamp-2" id="audiobook-subtitle-text">
+              "Camminare tra gli alberi antichi insegna che nulla in natura ha fretta, eppure tutto si compie."
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button id="audiobook-play-btn" onclick="toggleAudiobookSpeech()" class="flex-1 py-2.5 rounded-2xl bg-terracotta hover:bg-terracottaChiaro text-white font-semibold text-xs shadow-lg transition">
+                ▶ Ascolta Capitolo
+              </button>
+              <button onclick="completeAudiobookChapter()" class="px-3 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-crema font-semibold text-xs transition">
+                ✓ +20m
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 shrink-0">
+            <button onclick="selectAudiobook(0)" class="bg-white p-2.5 rounded-2xl shadow-card text-left border border-salvia/30">
+              <div class="text-xs font-bold text-muschio truncate">Il Sentiero del Silenzio</div>
+              <div class="text-[10px] text-testoTenue">Natura & Quiete • 6m</div>
+            </button>
+            <button onclick="selectAudiobook(1)" class="bg-white p-2.5 rounded-2xl shadow-card text-left border border-cremaScuro">
+              <div class="text-xs font-bold text-muschio truncate">Lettere sulla Calma</div>
+              <div class="text-[10px] text-testoTenue">Filosofia • 8m</div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 4: SCUDO PAUSA MINDFUL (ZERO-SCROLL FIT)                      -->
+      <!-- ================================================================= -->
+      <section id="tab-scudo" class="tab-view hidden flex-1 flex flex-col justify-between gap-2 min-h-0">
+        <div class="flex items-center justify-between shrink-0">
+          <div>
+            <h2 class="font-serif text-xl font-bold text-muschio">Scudo Mindful</h2>
+            <p class="text-[11px] text-testoTenue">Interrompi l'automatismo prima di aprire i social.</p>
+          </div>
+          <span class="text-xs font-bold bg-salvia/15 text-salvia px-2.5 py-1 rounded-full">
+            <span id="shield-interceptions-count">7</span> pause
+          </span>
+        </div>
+
+        <div class="bg-white rounded-2xl px-3.5 py-2.5 shadow-card border border-cremaScuro/60 flex items-center justify-between shrink-0">
+          <div>
+            <h3 class="font-semibold text-xs text-muschio">Protezione Pausa di 5s</h3>
+            <p class="text-[10px] text-testoTenue">Chiede un respiro intenzionale</p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input id="shield-master-toggle" type="checkbox" checked onchange="toggleShieldMaster(this)" class="sr-only peer">
+            <div class="w-10 h-5 bg-cremaScuro rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-salvia"></div>
+          </label>
+        </div>
+
+        <div class="bg-white rounded-2xl p-3 shadow-card border border-cremaScuro/60 flex-1 flex flex-col justify-between min-h-0">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-testoTenue">App Monitorate (Tocca "Simula apertura")</span>
+          <div id="monitored-apps-list" class="flex-1 flex flex-col justify-evenly my-1"></div>
+        </div>
+
+        <div class="bg-muschio text-crema rounded-2xl p-3 shadow-soft flex items-center justify-between shrink-0">
+          <div>
+            <span class="text-[9px] font-bold uppercase tracking-wider text-terracottaChiaro">Modalità Notte & Lettura</span>
+            <div class="font-serif text-sm font-bold">Rifugio Serale (22:00 - 07:30)</div>
+          </div>
+          <button onclick="activateSleepMode()" id="sleep-mode-btn" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-crema font-semibold text-xs transition">
+            Attiva 🌙
+          </button>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 5: BOSCHI DEGLI AMICI & CRESCITA (ZERO-SCROLL FIT)            -->
+      <!-- ================================================================= -->
+      <section id="tab-cerchia" class="tab-view hidden flex-1 flex flex-col justify-between gap-2 min-h-0">
+        <div class="flex items-center justify-between shrink-0">
+          <div>
+            <h2 class="font-serif text-xl font-bold text-muschio">Boschi della Cerchia</h2>
+            <p class="text-[11px] text-testoTenue">Esplora gli habitat colonizzati dai tuoi amici.</p>
+          </div>
+          <button onclick="reopenOnboarding()" class="text-[10px] font-semibold text-muschio bg-white px-2.5 py-1.5 rounded-xl shadow-card">
+            ⚙️ Obiettivi
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl p-3 shadow-card border border-cremaScuro/60 flex-1 flex flex-col justify-between min-h-0">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-salvia">Amici Connessi (3)</span>
+            <span class="text-[10px] text-testoTenue">Tocca "Visita Bosco"</span>
+          </div>
+          <div id="friends-list" class="flex-1 flex flex-col justify-evenly my-1"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-3 shadow-card border border-cremaScuro/60 shrink-0">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-muschio">Settimana: <span id="stat-week-saved" class="text-salvia">6h 40m</span> (<span id="stat-total-hours">1h 30m</span> totali)</span>
+            <div class="flex gap-1">
+              <button onclick="logMood(2, 'Stanco', '😴')" class="text-sm hover:scale-110 transition" title="Stanco">😴</button>
+              <button onclick="logMood(4, 'Calmo', '😌')" class="text-sm hover:scale-110 transition" title="Calmo">😌</button>
+              <button onclick="logMood(5, 'Ispirato', '✨')" class="text-sm hover:scale-110 transition" title="Ispirato">✨</button>
+            </div>
+          </div>
+          <div id="weekly-chart" class="h-14 flex items-end justify-between gap-2 px-1"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- BARRA DI NAVIGAZIONE INFERIORE FISSA (5 SEZIONI)                    -->
+    <!-- =================================================================== -->
+    <nav class="bg-white/95 backdrop-blur-md border-t border-cremaScuro px-1 py-1.5 flex justify-around items-center z-30 shrink-0">
+      <button onclick="switchTab('giardino', this)" class="nav-btn active-nav flex flex-col items-center gap-0.5 py-1 px-2 rounded-xl text-salvia font-bold">
+        <span class="text-base leading-none">🌿</span>
+        <span class="text-[10px]">Bosco</span>
+      </button>
+      <button onclick="switchTab('pratiche', this)" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-2 rounded-xl text-testoTenue font-medium hover:text-muschio">
+        <span class="text-base leading-none">🧘‍♀️</span>
+        <span class="text-[10px]">Pratiche</span>
+      </button>
+      <button onclick="switchTab('lettura', this)" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-2 rounded-xl text-testoTenue font-medium hover:text-muschio">
+        <span class="text-base leading-none">📖</span>
+        <span class="text-[10px]">Lettura</span>
+      </button>
+      <button onclick="switchTab('scudo', this)" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-2 rounded-xl text-testoTenue font-medium hover:text-muschio">
+        <span class="text-base leading-none">🛡️</span>
+        <span class="text-[10px]">Scudo</span>
+      </button>
+      <button onclick="switchTab('cerchia', this)" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-2 rounded-xl text-testoTenue font-medium hover:text-muschio">
+        <span class="text-base leading-none">🤝</span>
+        <span class="text-[10px]">Cerchia</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LOGICA APPLICATIVA COMPLETA v1.0                                      -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 7 BIOMI TERRESTRI CON OBIETTIVI IN ORE CRESCENTI E 6 SPECIE REALI OGNUNO
+    // =========================================================================
+    const BIOMES_PROGRESSION = [
+      {
+        id: 'pianura', level: 1, icon: '🌱', name: 'Pianura Fertile',
+        targetMinutes: 240, // 4 ore
+        hint: 'Praterie luminose e acque dolci',
+        skyColors: ['#6BB5E8', '#E3F4FC'],
+        hills: ['#B6D1B0', '#8BB285', '#5D875E'],
+        waterOpacity: '0.75',
+        species: [
+          { id: 'p1', kind: 'flora', stage: 'Stadio 1 • Muschio', svgType: 'moss', icon: '🟢', name: 'Muschio dei Prati', reqMinutes: 15, x: 58, y: 205, color: '#4A7C59', bio: 'Trattiene la rugiada del mattino preparando il suolo fertile della pianura.' },
+          { id: 'p2', kind: 'flora', stage: 'Stadio 2 • Erba & Fiore Pioniero', svgType: 'grass', icon: '🌼', name: 'Tarassaco Comune', reqMinutes: 45, x: 108, y: 203, color: '#EAB308', bio: 'Pianta pioniera dai capolini dorati che nutre i primi impollinatori.' },
+          { id: 'p3', kind: 'flora', stage: 'Stadio 3 • Fiore Selvatico', svgType: 'flower', icon: '🌺', name: 'Papavero Rosso', reqMinutes: 105, x: 162, y: 202, color: '#DC2626', bio: 'Sboccia tra le spighe quando le pause diventano un rituale quotidiano.' },
+          { id: 'p4', kind: 'flora', stage: 'Stadio 4 • Albero Maestro', svgType: 'oak', icon: '🌳', name: 'Quercia Farnia', reqMinutes: 165, x: 265, y: 193, color: '#2E5A3C', bio: 'Albero maestro della pianura europea, simbolo di radici profonde e stabilità.' },
+          { id: 'p5', kind: 'fauna', stage: 'Stadio 5 • Fauna Alata', svgType: 'butterfly', icon: '🦋', name: 'Farfalla Monarca', reqMinutes: 205, x: 120, y: 138, color: '#F97316', bio: 'Vola leggera sui papaveri: appare quando l’ecosistema supera le 3 ore di quiete.' },
+          { id: 'p6', kind: 'fauna', stage: 'Stadio 6 • Fauna del Sottobosco', svgType: 'hedgehog', icon: '🦔', name: 'Riccio Europeo', reqMinutes: 240, x: 230, y: 208, color: '#785A46', bio: 'Custode crepuscolare del sottobosco: completa al 100% la Pianura Fertile.' }
+        ]
+      },
+      {
+        id: 'conifere', level: 2, icon: '🌲', name: 'Bosco di Conifere',
+        targetMinutes: 480, // 8 ore
+        hint: 'Foresta fresca e profumata di resina',
+        skyColors: ['#5FA8D3', '#CAE9FF'],
+        hills: ['#9AB8AD', '#6F9487', '#466B5E'],
+        waterOpacity: '0.85',
+        species: [
+          { id: 'c1', kind: 'flora', stage: 'Stadio 1 • Muschio', svgType: 'moss', icon: '🟢', name: 'Muschio Boreale', reqMinutes: 30, x: 60, y: 205, color: '#3B6E4C', bio: 'Tappeto soffice che avvolge le radici umide nel sottobosco ombroso.' },
+          { id: 'c2', kind: 'flora', stage: 'Stadio 2 • Felce', svgType: 'grass', icon: '🌿', name: 'Felce Aquilina', reqMinutes: 110, x: 115, y: 202, color: '#4A7C59', bio: 'Frondi eleganti che prosperano nella penombra silenziosa delle conifere.' },
+          { id: 'c3', kind: 'flora', stage: 'Stadio 3 • Arbusto', svgType: 'shrub', icon: '🫐', name: 'Mirtillo Nero', reqMinutes: 210, x: 175, y: 200, color: '#3B5943', bio: 'Arbusto montano ricco di bacche blu scuro molto amate dalla fauna selvatica.' },
+          { id: 'c4', kind: 'flora', stage: 'Stadio 4 • Conifera', svgType: 'pine', icon: '🌲', name: 'Abete Rosso', reqMinutes: 320, x: 280, y: 194, color: '#274C37', bio: 'Conifera maestosa che svetta verso il cielo limpido delle alte colline.' },
+          { id: 'c5', kind: 'fauna', stage: 'Stadio 5 • Fauna', svgType: 'squirrel', icon: '🐿️', name: 'Scoiattolo Rosso', reqMinutes: 400, x: 245, y: 204, color: '#B45309', bio: 'Agile abitante degli abeti, compare quando superi le 6 ore di disconnessione.' },
+          { id: 'c6', kind: 'fauna', stage: 'Stadio 6 • Rapace', svgType: 'owl', icon: '🦉', name: 'Gufo Reale', reqMinutes: 480, x: 280, y: 138, color: '#78350F', bio: 'Rapace notturno silenzioso: corona le 8 ore del Bosco di Conifere.' }
+        ]
+      },
+      {
+        id: 'brughiera', level: 3, icon: '🌾', name: 'Brughiera Ventosa',
+        targetMinutes: 840, // 14 ore
+        hint: 'Distese fiorite battute dalla brezza',
+        skyColors: ['#7FB3D5', '#D4E6F1'],
+        hills: ['#A9B8A6', '#879B84', '#657A63'],
+        waterOpacity: '0.6',
+        species: [
+          { id: 'b1', kind: 'flora', stage: 'Stadio 1 • Lichene', svgType: 'moss', icon: '🩶', name: 'Lichene delle Rocce', reqMinutes: 60, x: 55, y: 205, color: '#84A59D', bio: 'Simbiosi millenaria capace di resistere ai venti più intensi della brughiera.' },
+          { id: 'b2', kind: 'flora', stage: 'Stadio 2 • Fiore', svgType: 'flower', icon: '🪻', name: 'Erica Cinerea', reqMinutes: 200, x: 112, y: 202, color: '#9333EA', bio: 'Tinge di viola e magenta le colline aperte con mille campanelle.' },
+          { id: 'b3', kind: 'flora', stage: 'Stadio 3 • Arbusto', svgType: 'shrub', icon: '🌼', name: 'Ginestra Spinosa', reqMinutes: 380, x: 175, y: 199, color: '#CA8A04', bio: 'Arbusto tenace dai fiori giallo oro che profuma l’aria dopo la pioggia.' },
+          { id: 'b4', kind: 'flora', stage: 'Stadio 4 • Albero', svgType: 'oak', icon: '🌳', name: 'Betulla Bianca', reqMinutes: 560, x: 270, y: 193, color: '#65A30D', bio: 'Corteccia argentea e chioma leggera che danza al ritmo del vento.' },
+          { id: 'b5', kind: 'fauna', stage: 'Stadio 5 • Fauna', svgType: 'hare', icon: '🐇', name: 'Lepre Variabile', reqMinutes: 700, x: 215, y: 207, color: '#9CA3AF', bio: 'Corre veloce tra l’erica fiorita al raggiungimento delle 11 ore di quiete.' },
+          { id: 'b6', kind: 'fauna', stage: 'Stadio 6 • Rapace', svgType: 'bird', icon: '🦅', name: 'Gheppio Comune', reqMinutes: 840, x: 145, y: 122, color: '#92400E', bio: 'Rimane sospeso nel vento controllando la brughiera: completa le 14 ore.' }
+        ]
+      },
+      {
+        id: 'valle_alpina', level: 4, icon: '🏔️', name: 'Valle Alpina',
+        targetMinutes: 1200, // 20 ore
+        hint: 'Aria cristallina tra vette silenziose',
+        skyColors: ['#5499C7', '#D6EAF8'],
+        hills: ['#A3BCC9', '#7A99A8', '#527382'],
+        waterOpacity: '0.9',
+        species: [
+          { id: 'v1', kind: 'flora', stage: 'Stadio 1 • Muschio', svgType: 'moss', icon: '🟢', name: 'Muschio Alpino', reqMinutes: 90, x: 62, y: 205, color: '#4D7C0F', bio: 'Cresce lento vicino ai ruscelli glaciali d’alta quota.' },
+          { id: 'v2', kind: 'flora', stage: 'Stadio 2 • Fiore Raro', svgType: 'flower', icon: '🤍', name: 'Stella Alpina', reqMinutes: 300, x: 118, y: 202, color: '#F8FAFC', bio: 'Fiore vellutato simbolo di purezza e resistenza oltre i 2000 metri.' },
+          { id: 'v3', kind: 'flora', stage: 'Stadio 3 • Arbusto', svgType: 'shrub', icon: '🌺', name: 'Rododendro Rosso', reqMinutes: 540, x: 180, y: 199, color: '#E11D48', bio: 'Colora di cremisi i pendii rocciosi all’inizio dell’estate alpina.' },
+          { id: 'v4', kind: 'flora', stage: 'Stadio 4 • Albero', svgType: 'pine', icon: '🌲', name: 'Larice Europeo', reqMinutes: 800, x: 275, y: 193, color: '#4D7C0F', bio: 'Conifera luminosa che d’autunno si accende d’oro prima di spogliarsi.' },
+          { id: 'v5', kind: 'fauna', stage: 'Stadio 5 • Fauna', svgType: 'marmot', icon: '🦫', name: 'Marmotta Alpina', reqMinutes: 1000, x: 225, y: 207, color: '#854D0E', bio: 'Vigila pacifica sulle rocce soleggiate dopo 16 ore di calma accumulata.' },
+          { id: 'v6', kind: 'fauna', stage: 'Stadio 6 • Rapace', svgType: 'bird', icon: '🦅', name: 'Aquila Reale', reqMinutes: 1200, x: 160, y: 115, color: '#451A03', bio: 'Sovrana delle vette: appare al traguardo delle 20 ore nella Valle Alpina.' }
+        ]
+      },
+      {
+        id: 'costa', level: 5, icon: '🌊', name: 'Costa Mediterranea',
+        targetMinutes: 1680, // 28 ore
+        hint: 'Macchia aromatica affacciata sul mare',
+        skyColors: ['#48CAE4', '#CAF0F8'],
+        hills: ['#A7C9B9', '#7EA896', '#568270'],
+        waterOpacity: '0.95',
+        species: [
+          { id: 'm1', kind: 'flora', stage: 'Stadio 1 • Erba Aromatica', svgType: 'moss', icon: '🌿', name: 'Timo Selvatico', reqMinutes: 120, x: 58, y: 205, color: '#65A30D', bio: 'Tappeto profumato che sprigiona oli essenziali al sole marino.' },
+          { id: 'm2', kind: 'flora', stage: 'Stadio 2 • Arbusto', svgType: 'grass', icon: '🌱', name: 'Rosmarino Marino', reqMinutes: 420, x: 112, y: 202, color: '#3F6212', bio: 'Arbusto sempreverde dai piccoli fiori azzurri che ama la brezza salmastra.' },
+          { id: 'm3', kind: 'flora', stage: 'Stadio 3 • Macchia', svgType: 'shrub', icon: '🍒', name: 'Corbezzolo', reqMinutes: 780, x: 178, y: 199, color: '#DC2626', bio: 'Porta contemporaneamente fiori bianchi e frutti rossi nella macchia.' },
+          { id: 'm4', kind: 'flora', stage: 'Stadio 4 • Albero', svgType: 'oak', icon: '🌲', name: 'Pino Marittimo', reqMinutes: 1140, x: 272, y: 192, color: '#15803D', bio: 'Chioma ad ombrello che offre ombra fresca sopra le scogliere.' },
+          { id: 'm5', kind: 'fauna', stage: 'Stadio 5 • Fauna', svgType: 'lizard', icon: '🦎', name: 'Lucertola Campestre', reqMinutes: 1420, x: 222, y: 208, color: '#65A30D', bio: 'Si scalda immobile sulle pietre bianche superate le 23 ore di quiete.' },
+          { id: 'm6', kind: 'fauna', stage: 'Stadio 6 • Uccello Marino', svgType: 'bird', icon: '🕊️', name: 'Gabbiano Corso', reqMinutes: 1680, x: 150, y: 118, color: '#E2E8F0', bio: 'Elegante uccello marino del Mediterraneo: completa le 28 ore costiere.' }
+        ]
+      },
+      {
+        id: 'savana', level: 6, icon: '🦁', name: 'Savana Dorata',
+        targetMinutes: 2160, // 36 ore
+        hint: 'Orizzonti sconfinati di silenzio digitale',
+        skyColors: ['#F9E79F', '#FCF3CF'],
+        hills: ['#D9C584', '#BFA65A', '#9C823B'],
+        waterOpacity: '0.45',
+        species: [
+          { id: 's1', kind: 'flora', stage: 'Stadio 1 • Prateria', svgType: 'grass', icon: '🌾', name: 'Erba Elefante', reqMinutes: 180, x: 60, y: 204, color: '#CA8A04', bio: 'Steli dorati alti e flessibili che ondeggiano sotto il sole africano.' },
+          { id: 's2', kind: 'flora', stage: 'Stadio 2 • Succulenta', svgType: 'cactus', icon: '🪴', name: 'Aloe Selvatica', reqMinutes: 540, x: 115, y: 200, color: '#4D7C0F', bio: 'Succulenta coriacea che conserva preziosa acqua nei periodi secchi.' },
+          { id: 's3', kind: 'flora', stage: 'Stadio 3 • Albero', svgType: 'shrub', icon: '🌳', name: 'Acacia Ombrello', reqMinutes: 980, x: 185, y: 196, color: '#65A30D', bio: 'Iconica chioma piatta che disegna l’orizzonte della savana.' },
+          { id: 's4', kind: 'flora', stage: 'Stadio 4 • Gigante', svgType: 'oak', icon: '🌴', name: 'Baobab Africano', reqMinutes: 1480, x: 278, y: 191, color: '#3F6212', bio: 'L’albero della vita millenario: richiede oltre 24 ore di costanza.' },
+          { id: 's5', kind: 'fauna', stage: 'Stadio 5 • Fauna', svgType: 'meerkat', icon: '🦦', name: 'Suricato Sentinella', reqMinutes: 1840, x: 225, y: 207, color: '#B45309', bio: 'Curioso e vigile, osserva l’orizzonte sereno dopo 30 ore.' },
+          { id: 's6', kind: 'fauna', stage: 'Stadio 6 • Gigante Gentile', svgType: 'giraffe', icon: '🦒', name: 'Giraffa Reticolata', reqMinutes: 2160, x: 155, y: 196, color: '#D97706', bio: 'Gigante gentile della savana: corona le 36 ore di disconnessione.' }
+        ]
+      },
+      {
+        id: 'deserto', level: 7, icon: '🏜️', name: 'Deserto Fiorito',
+        targetMinutes: 2700, // 45 ore
+        hint: 'Sfida Suprema Terrestre: oasi nata dal silenzio',
+        skyColors: ['#FBE6C2', '#E9B872'],
+        hills: ['#E6B87D', '#D9A05B', '#C2843E'],
+        waterOpacity: '0.25',
+        species: [
+          { id: 'd1', kind: 'flora', stage: 'Stadio 1 • Suolo Vivo', svgType: 'moss', icon: '🟤', name: 'Crosta Biologica', reqMinutes: 240, x: 58, y: 205, color: '#92400E', bio: 'Microrganismi del suolo che fissano la sabbia e trattengono l’umidità notturna.' },
+          { id: 'd2', kind: 'flora', stage: 'Stadio 2 • Succulenta', svgType: 'grass', icon: '🌵', name: 'Agave Azul', reqMinutes: 720, x: 112, y: 201, color: '#0D9488', bio: 'Rosetta maestosa dalle foglie cerulee capace di prosperare nell’aridità.' },
+          { id: 'd3', kind: 'flora', stage: 'Stadio 3 • Cactus Fiorito', svgType: 'cactus', icon: '🌺', name: 'Fico d’India Fiammante', reqMinutes: 1320, x: 175, y: 198, color: '#15803D', bio: 'Pale robuste coronate da fiori scarlatti e arancio intenso.' },
+          { id: 'd4', kind: 'flora', stage: 'Stadio 4 • Palma Oasi', svgType: 'oak', icon: '🌴', name: 'Palma da Datteri', reqMinutes: 1920, x: 275, y: 191, color: '#166534', bio: 'Crea l’ombra vitale dell’oasi dopo oltre 32 ore lontano dagli schermi.' },
+          { id: 'd5', kind: 'fauna', stage: 'Stadio 5 • Fauna Notturna', svgType: 'fox', icon: '🦊', name: 'Fennec del Deserto', reqMinutes: 2340, x: 222, y: 207, color: '#F59E0B', bio: 'Piccola volpe dalle grandi orecchie che esplora le dune al tramonto.' },
+          { id: 'd6', kind: 'fauna', stage: 'Stadio 6 • Rapace', svgType: 'bird', icon: '🦅', name: 'Falco Pellegrino', reqMinutes: 2700, x: 155, y: 115, color: '#1E293B', bio: 'Maestro dei cieli aperti: completa la Sfida Suprema delle 45 ore!' }
+        ]
+      }
+    ];
+
+    const DEFAULT_STATE = {
+      onboardingCompleted: false,
+      goal: 'Ridurre i social',
+      dailyLimitMinutes: 45,
+      biomeMinutesAccumulated: 90, // 1h 30m iniziali nella Liv. 1 Pianura Fertile
+      totalHistoricalMinutes: 90,
+      totalSavedWeek: 400,
+      streakDays: 5,
+      interceptionsToday: 7,
+      bookPagesRead: 84,
+      currentBiomeIndex: 0,
+      selectedSpeciesId: 'p2',
+      lastUnlockMeta: { tag: '📖 Lettura', time: '12:00' },
+      activeTag: { label: 'Lettura', emoji: '📖' },
+      currentMood: { score: 4, label: 'Calmo', emoji: '😌' },
+      completedPostcards: [],
+      monitoredApps: [
+        { id: 'ig', name: 'Instagram', icon: '📸', limit: 20, used: 18, active: true },
+        { id: 'tt', name: 'TikTok', icon: '🎵', limit: 15, used: 15, active: true },
+        { id: 'x', name: 'X (Twitter)', icon: '🐦', limit: 15, used: 9, active: true },
+        { id: 'yt', name: 'YouTube', icon: '▶️', limit: 25, used: 12, active: true }
+      ],
+      friends: [
+        {
+          id: 'elena', name: 'Elena R.', initial: 'E', habitatName: 'Liv. 3 • Brughiera', status: 'Sta leggendo un libro', streak: 8, treeCount: 14,
+          recentLives: [
+            { icon: '🐇', title: 'Lepre Variabile', detail: '11h 40m' },
+            { icon: '🌳', title: 'Betulla Bianca', detail: '9h 20m' },
+            { icon: '🪻', title: 'Erica Cinerea', detail: '3h 20m' }
+          ],
+          forestPlants: [
+            { svgType: 'moss', x: 55, y: 204, color: '#84A59D' },
+            { svgType: 'flower', x: 112, y: 202, color: '#9333EA' },
+            { svgType: 'shrub', x: 175, y: 199, color: '#CA8A04' },
+            { svgType: 'oak', x: 270, y: 193, color: '#65A30D' }
+          ]
+        },
+        {
+          id: 'marco', name: 'Marco V.', initial: 'M', habitatName: 'Liv. 7 • Deserto Fiorito', status: 'Astinenza social 24h', streak: 12, treeCount: 42,
+          recentLives: [
+            { icon: '🦊', title: 'Fennec Deserto', detail: '39h 00m' },
+            { icon: '🌴', title: 'Palma Datteri', detail: '32h 00m' },
+            { icon: '🌺', title: 'Fico d’India', detail: '22h 00m' }
+          ],
+          forestPlants: [
+            { svgType: 'moss', x: 58, y: 205, color: '#92400E' },
+            { svgType: 'grass', x: 112, y: 201, color: '#0D9488' },
+            { svgType: 'cactus', x: 175, y: 198, color: '#15803D' },
+            { svgType: 'oak', x: 275, y: 191, color: '#166534' }
+          ]
+        },
+        {
+          id: 'sofia', name: 'Sofia L.', initial: 'S', habitatName: 'Liv. 1 • Pianura Fertile', status: 'Rilassamento 4-7-8', streak: 4, treeCount: 3,
+          recentLives: [
+            { icon: '🌺', title: 'Papavero Rosso', detail: '1h 45m' },
+            { icon: '🌼', title: 'Tarassaco', detail: '45m' },
+            { icon: '🟢', title: 'Muschio Prati', detail: '15m' }
+          ],
+          forestPlants: [
+            { svgType: 'moss', x: 58, y: 205, color: '#4A7C59' },
+            { svgType: 'grass', x: 108, y: 203, color: '#EAB308' },
+            { svgType: 'flower', x: 162, y: 202, color: '#DC2626' }
+          ]
+        }
+      ],
+      weeklyData: [
+        { day: 'Lun', saved: 40 },
+        { day: 'Mar', saved: 55 },
+        { day: 'Mer', saved: 35 },
+        { day: 'Gio', saved: 70 },
+        { day: 'Ven', saved: 65 },
+        { day: 'Sab', saved: 50 },
+        { day: 'Dom', saved: 90 }
+      ]
+    };
+
+    let appState = loadState();
+    let herbariumSelectedBiomeIdx = appState.currentBiomeIndex;
+    let herbariumCarouselOffset = appState.currentBiomeIndex;
+
+    // Stato Ciclo Circadiano & Meteo Dinamico
+    let timeOverridePhase = null;
+    let currentWeatherType = 'sunny';
+    const TIME_PHASES_ORDER = ['alba', 'giorno', 'tramonto', 'notte'];
+    const WEATHER_TYPES_ORDER = ['sunny', 'rain', 'snow', 'fog'];
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem('sereno_v1_0_final');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return { ...DEFAULT_STATE, ...parsed };
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('sereno_v1_0_final', JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (appState.onboardingCompleted) {
+        document.getElementById('onboarding-overlay').classList.add('hidden');
+      }
+      applyCircadianAndWeather();
+      fetchRealLocalWeather();
+      setInterval(() => {
+        if (!timeOverridePhase) applyCircadianAndWeather();
+      }, 30000);
+
+      setAccordionLayoutMode(false); // Stato iniziale: Selettore espanso, Bosco panoramico
+      renderGardenAndFauna();
+      renderMonitoredApps();
+      renderFriendsList();
+      renderWeeklyChart();
+      updateAllUI();
+      updateInspectorBarForLatestUnlocked();
+    });
+
+    function showToast(msg, icon = '🌿') {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-text').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      banner.classList.remove('opacity-0', '-translate-y-2');
+      banner.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        banner.classList.remove('opacity-100', 'translate-y-0');
+        banner.classList.add('opacity-0', '-translate-y-2');
+      }, 3000);
+    }
+
+    function formatMinutes(mins) {
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      if (h > 0 && m > 0) return `${h}h ${String(m).padStart(2, '0')}m`;
+      if (h > 0) return `${h}h`;
+      return `${m}m`;
+    }
+
+    function getUnlockedSpeciesForBiome(biomeIndex) {
+      const biome = BIOMES_PROGRESSION[biomeIndex] || BIOMES_PROGRESSION[0];
+      if (biomeIndex < appState.currentBiomeIndex || appState.completedPostcards.some(p => p.level === biome.level)) {
+        return biome.species;
+      }
+      if (biomeIndex > appState.currentBiomeIndex) {
+        return [];
+      }
+      return biome.species.filter(sp => appState.biomeMinutesAccumulated >= sp.reqMinutes);
+    }
+
+    function updateAllUI() {
+      const activeBiome = BIOMES_PROGRESSION[appState.currentBiomeIndex] || BIOMES_PROGRESSION[0];
+      const accMins = Math.min(appState.biomeMinutesAccumulated, activeBiome.targetMinutes);
+      const unlockedList = getUnlockedSpeciesForBiome(appState.currentBiomeIndex);
+      const pct = Math.min(100, Math.max(4, Math.round((accMins / activeBiome.targetMinutes) * 100)));
+
+      document.getElementById('header-biome-badge').textContent = `Liv. ${activeBiome.level} • ${activeBiome.name}`;
+      document.getElementById('biome-hours-progress-text').textContent = `${formatMinutes(accMins)} / ${formatMinutes(activeBiome.targetMinutes)}`;
+      document.getElementById('biome-species-counter').textContent = unlockedList.length;
+      document.getElementById('prep-biome-hint').textContent = `Scoperta ${activeBiome.name}: ${pct}%`;
+      document.getElementById('biome-discovery-bar').style.width = `${pct}%`;
+
+      document.getElementById('shield-interceptions-count').textContent = appState.interceptionsToday;
+      document.getElementById('stat-week-saved').textContent = formatMinutes(appState.totalSavedWeek);
+      document.getElementById('stat-total-hours').textContent = formatMinutes(appState.totalHistoricalMinutes || accMins);
+      document.getElementById('book-pages-count').textContent = appState.bookPagesRead;
+    }
+
+    function switchTab(tabName, btnEl) {
+      document.querySelectorAll('.tab-view').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('active-nav', 'text-salvia', 'font-bold');
+        btn.classList.add('text-testoTenue', 'font-medium');
+      });
+      if (btnEl) {
+        btnEl.classList.add('active-nav', 'text-salvia', 'font-bold');
+        btnEl.classList.remove('text-testoTenue', 'font-medium');
+      }
+    }
+
+    // =========================================================================
+    // LAYOUT DINAMICO A FISARMONICA (BOSCO <-> SELETTORE PAUSA)
+    // =========================================================================
+    function setAccordionLayoutMode(isSessionActive) {
+      const forestCard = document.getElementById('forest-sky-card');
+      const selectorCard = document.getElementById('pause-selector-card');
+      const prepView = document.getElementById('selector-prep-view');
+      const activeView = document.getElementById('selector-active-view');
+      const inspectorBar = document.getElementById('plant-inspector-bar');
+
+      if (isSessionActive) {
+        // Sessione attiva: Bosco grande (~68%), Selettore compatto (~16%)
+        forestCard.style.flex = '0.70 1 0%';
+        selectorCard.style.flex = '0.16 1 0%';
+        prepView.classList.add('hidden');
+        activeView.classList.remove('hidden');
+        inspectorBar.classList.remove('hidden');
+        inspectorBar.classList.add('flex');
+      } else {
+        // Preparazione: Bosco striscia panoramica (~28%), Selettore grande (~58%)
+        forestCard.style.flex = '0.28 1 0%';
+        selectorCard.style.flex = '0.58 1 0%';
+        prepView.classList.remove('hidden');
+        activeView.classList.add('hidden');
+        inspectorBar.classList.add('hidden');
+        inspectorBar.classList.remove('flex');
+      }
+    }
+
+    // =========================================================================
+    // CICLO CIRCADIANO AUTOMATICO & METEO DINAMICO (OPEN-METEO)
+    // =========================================================================
+    function getAutoTimePhase() {
+      if (timeOverridePhase) return timeOverridePhase;
+      const now = new Date();
+      const hour = now.getHours();
+      if (hour >= 6 && hour < 10) return 'alba';
+      if (hour >= 10 && hour < 16) return 'giorno';
+      if (hour >= 16 && hour < 22) return 'tramonto';
+      return 'notte';
+    }
+
+    function cycleTimePhaseManual() {
+      const current = getAutoTimePhase();
+      const nextIdx = (TIME_PHASES_ORDER.indexOf(current) + 1) % TIME_PHASES_ORDER.length;
+      timeOverridePhase = TIME_PHASES_ORDER[nextIdx];
+      applyCircadianAndWeather();
+      const labels = {
+        alba: '🌅 Alba (06:00 – 10:00)',
+        giorno: '☀️ Giorno (10:00 – 16:00)',
+        tramonto: '🌇 Tramonto Rosso (16:00 – 22:00)',
+        notte: '🌙 Notte Stellata (22:00 – 06:00)'
+      };
+      showToast(`Anteprima fascia oraria: ${labels[timeOverridePhase]}`);
+    }
+
+    async function fetchRealLocalWeather() {
+      const applyCoordsWeather = async (lat, lon) => {
+        try {
+          const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`);
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data && data.current_weather && typeof data.current_weather.weathercode === 'number') {
+            const code = data.current_weather.weathercode;
+            if ((code >= 71 && code <= 77) || code === 85 || code === 86) {
+              setWeatherType('snow', false);
+            } else if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95) {
+              setWeatherType('rain', false);
+            } else if (code === 45 || code === 48) {
+              setWeatherType('fog', false);
+            } else {
+              setWeatherType('sunny', false);
+            }
+          }
+        } catch (e) {}
+      };
+
+      if ('geolocation' in navigator) {
+        navigator.geolocation.getCurrentPosition(
+          pos => applyCoordsWeather(pos.coords.latitude, pos.coords.longitude),
+          () => applyCoordsWeather(44.4949, 11.3426),
+          { timeout: 3500 }
+        );
+      } else {
+        applyCoordsWeather(44.4949, 11.3426);
+      }
+    }
+
+    function setWeatherType(type, notify = true) {
+      currentWeatherType = type;
+      applyCircadianAndWeather();
+      if (notify) {
+        const names = {
+          sunny: '☀️ Sereno / Sole',
+          rain: '🌧️ Pioggia sul Bosco',
+          snow: '❄️ Neve Leggera',
+          fog: '🌫️ Nebbia nel Sottobosco'
+        };
+        showToast(`Meteo ecosistema: ${names[type]}`);
+      }
+    }
+
+    function cycleWeatherManual() {
+      const nextIdx = (WEATHER_TYPES_ORDER.indexOf(currentWeatherType) + 1) % WEATHER_TYPES_ORDER.length;
+      setWeatherType(WEATHER_TYPES_ORDER[nextIdx], true);
+    }
+
+    function applyCircadianAndWeather() {
+      const card = document.getElementById('forest-sky-card');
+      const celestial = document.getElementById('sky-celestial');
+      const halo = document.getElementById('sky-celestial-halo');
+      const moonMask = document.getElementById('moon-crescent-mask');
+      const stars = document.getElementById('sky-stars');
+      const hillFar = document.getElementById('hill-far');
+      const hillMid = document.getElementById('hill-mid');
+      const hillNear = document.getElementById('hill-near');
+      const water = document.getElementById('habitat-water');
+      const snowLayer = document.getElementById('snow-cap-layer');
+
+      const phase = getAutoTimePhase();
+      const biome = BIOMES_PROGRESSION[appState.currentBiomeIndex] || BIOMES_PROGRESSION[0];
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      const phaseLabels = {
+        alba: `🌅 Alba • ${timeStr}`,
+        giorno: `☀️ Giorno • ${timeStr}`,
+        tramonto: `🌇 Tramonto • ${timeStr}`,
+        notte: `🌙 Notte • ${timeStr}`
+      };
+      document.getElementById('circadian-pill-btn').textContent = phaseLabels[phase];
+
+      const weatherLabels = {
+        sunny: '☀️ Sereno',
+        rain: '🌧️ Pioggia',
+        snow: '❄️ Neve',
+        fog: '🌫️ Nebbia'
+      };
+      document.getElementById('weather-pill-btn').textContent = weatherLabels[currentWeatherType];
+
+      let skyGradientClass = '';
+      if (phase === 'alba') {
+        skyGradientClass = 'bg-gradient-to-b from-[#BAE6FD] via-[#FCE7D2] to-[#F9C6BA]';
+        celestial.setAttribute('cx', '92');
+        celestial.setAttribute('cy', '105');
+        celestial.setAttribute('r', '17');
+        celestial.setAttribute('fill', '#FFF7ED');
+        halo.setAttribute('cx', '92');
+        halo.setAttribute('cy', '105');
+        halo.setAttribute('opacity', '0.85');
+        moonMask.setAttribute('opacity', '0');
+        stars.setAttribute('opacity', '0');
+      } else if (phase === 'giorno') {
+        skyGradientClass = currentWeatherType === 'rain' || currentWeatherType === 'fog'
+          ? 'bg-gradient-to-b from-[#94A3B8] via-[#CBD5E1] to-[#E2E8F0]'
+          : 'bg-gradient-to-b from-[#6BB5E8] via-[#B4E0F7] to-[#E3F4FC]';
+        celestial.setAttribute('cx', '185');
+        celestial.setAttribute('cy', '42');
+        celestial.setAttribute('r', '18');
+        celestial.setAttribute('fill', '#FFFBEB');
+        halo.setAttribute('cx', '185');
+        halo.setAttribute('cy', '42');
+        halo.setAttribute('opacity', currentWeatherType === 'sunny' ? '0.95' : '0.25');
+        moonMask.setAttribute('opacity', '0');
+        stars.setAttribute('opacity', '0');
+      } else if (phase === 'tramonto') {
+        skyGradientClass = 'bg-gradient-to-b from-[#7C2D12] via-[#DC2626] to-[#F59E0B]';
+        celestial.setAttribute('cx', '265');
+        celestial.setAttribute('cy', '136');
+        celestial.setAttribute('r', '21');
+        celestial.setAttribute('fill', '#FEF08A');
+        halo.setAttribute('cx', '265');
+        halo.setAttribute('cy', '136');
+        halo.setAttribute('opacity', '0.9');
+        moonMask.setAttribute('opacity', '0');
+        stars.setAttribute('opacity', '0.25');
+      } else {
+        skyGradientClass = 'bg-gradient-to-b from-[#0F172A] via-[#1E293B] to-[#1E332B]';
+        celestial.setAttribute('cx', '285');
+        celestial.setAttribute('cy', '44');
+        celestial.setAttribute('r', '16');
+        celestial.setAttribute('fill', '#FEF9C3');
+        halo.setAttribute('cx', '285');
+        halo.setAttribute('cy', '44');
+        halo.setAttribute('opacity', '0.35');
+        moonMask.setAttribute('cx', '292');
+        moonMask.setAttribute('cy', '39');
+        moonMask.setAttribute('fill', '#131D31');
+        moonMask.setAttribute('opacity', '1');
+        stars.setAttribute('opacity', currentWeatherType === 'sunny' ? '0.95' : '0.35');
+      }
+
+      card.className = `accordion-panel relative w-full rounded-3xl overflow-hidden shadow-soft border border-salvia/15 flex flex-col justify-between min-h-[118px] ${skyGradientClass}`;
+
+      if (phase === 'notte') {
+        hillFar.setAttribute('fill', biome.id === 'deserto' ? '#3B2F28' : '#243830');
+        hillMid.setAttribute('fill', biome.id === 'deserto' ? '#2E241E' : '#1B2C25');
+        hillNear.setAttribute('fill', biome.id === 'deserto' ? '#211915' : '#13201B');
+      } else if (phase === 'tramonto') {
+        hillFar.setAttribute('fill', '#78350F');
+        hillMid.setAttribute('fill', '#57280E');
+        hillNear.setAttribute('fill', '#3B1D0E');
+      } else {
+        hillFar.setAttribute('fill', biome.hills[0]);
+        hillMid.setAttribute('fill', biome.hills[1]);
+        hillNear.setAttribute('fill', biome.hills[2]);
+      }
+
+      water.setAttribute('opacity', biome.waterOpacity);
+      snowLayer.setAttribute('opacity', currentWeatherType === 'snow' ? '1' : '0');
+
+      renderWeatherParticles();
+    }
+
+    function renderWeatherParticles() {
+      const layer = document.getElementById('weather-effects-layer');
+      layer.innerHTML = '';
+
+      if (currentWeatherType === 'rain') {
+        let lines = '';
+        for (let i = 0; i < 28; i++) {
+          const x = (i * 14 + 8) % 360;
+          const delay = ((i * 0.17) % 1.1).toFixed(2);
+          lines += `<line x1="${x}" y1="0" x2="${x - 5}" y2="16" stroke="#E0F2FE" stroke-width="1.3" stroke-linecap="round" class="rain-drop" style="animation-delay: ${delay}s" />`;
+        }
+        layer.innerHTML = lines;
+      } else if (currentWeatherType === 'snow') {
+        let flakes = '';
+        for (let i = 0; i < 26; i++) {
+          const x = (i * 15 + 10) % 355;
+          const r = (i % 2 === 0) ? 2.2 : 1.5;
+          const delay = ((i * 0.29) % 4.0).toFixed(2);
+          flakes += `<circle cx="${x}" cy="0" r="${r}" fill="#FFFFFF" class="snow-flake" style="animation-delay: ${delay}s" />`;
+        }
+        layer.innerHTML = flakes;
+      } else if (currentWeatherType === 'fog') {
+        layer.innerHTML = `
+          <rect x="-30" y="118" width="420" height="28" rx="14" fill="url(#fogGrad)" class="fog-band" />
+          <rect x="-20" y="152" width="410" height="32" rx="16" fill="url(#fogGrad)" class="fog-band" style="animation-delay: -3.5s" />
+          <rect x="-25" y="182" width="415" height="26" rx="13" fill="url(#fogGrad)" class="fog-band" style="animation-delay: -6s" />
+        `;
+      } else {
+        let motes = '';
+        const coords = [[70, 95], [135, 115], [220, 90], [295, 120], [165, 145]];
+        coords.forEach(([cx, cy], idx) => {
+          motes += `<circle cx="${cx}" cy="${cy}" r="1.8" fill="#FEF08A" class="sun-mote" style="animation-delay: ${idx * 0.9}s" />`;
+        });
+        layer.innerHTML = motes;
+      }
+    }
+
+    // =========================================================================
+    // SALVATAGGIO OFFLINE DEMO HTML v1.0
+    // =========================================================================
+    function downloadAppHTML() {
+      try {
+        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'sereno_v1.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('File sereno_v1.html scaricato sul dispositivo! 💾', '✅');
+      } catch (e) {
+        showToast('Usa Ctrl+S / Salva pagina per conservare il file HTML', '💾');
+      }
+    }
+
+    // =========================================================================
+    // 1. ONBOARDING
+    // =========================================================================
+    let selectedGoalTemp = appState.goal;
+    let selectedMoodTemp = appState.currentMood;
+
+    function selectGoal(btnEl, goalText) {
+      selectedGoalTemp = goalText;
+      document.querySelectorAll('.goal-btn').forEach(b => {
+        b.classList.remove('active-goal', 'border-2', 'border-salvia', 'bg-salvia/10', 'font-semibold', 'text-muschio');
+        b.classList.add('border', 'border-cremaScuro', 'font-medium', 'text-testoTenue');
+      });
+      btnEl.classList.add('active-goal', 'border-2', 'border-salvia', 'bg-salvia/10', 'font-semibold', 'text-muschio');
+      btnEl.classList.remove('border', 'border-cremaScuro', 'font-medium', 'text-testoTenue');
+    }
+
+    function selectOnboardingMood(btnEl, label, score) {
+      const emoji = btnEl.textContent.trim().slice(0, 2);
+      selectedMoodTemp = { score, label, emoji };
+      document.querySelectorAll('.mood-ob-btn').forEach(b => {
+        b.classList.remove('border-2', 'border-salvia', 'bg-salvia/10');
+        b.classList.add('border', 'border-cremaScuro');
+      });
+      btnEl.classList.add('border-2', 'border-salvia', 'bg-salvia/10');
+      btnEl.classList.remove('border', 'border-cremaScuro');
+    }
+
+    function completeOnboarding(skipped) {
+      if (!skipped) {
+        appState.goal = selectedGoalTemp;
+        appState.dailyLimitMinutes = parseInt(document.getElementById('onboarding-limit-slider').value, 10);
+        appState.currentMood = selectedMoodTemp;
+      }
+      appState.onboardingCompleted = true;
+      saveState();
+      document.getElementById('onboarding-overlay').classList.add('hidden');
+      updateAllUI();
+      showToast('Benvenuto in Sereno v1.0! Inizia dalla Pianura Fertile 🌱');
+    }
+
+    function reopenOnboarding() {
+      document.getElementById('onboarding-overlay').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 2. ACCUMULO ORE PAUSA, SBLOCCO SPECIE REALI & RESET HABITAT
+    // =========================================================================
+    function addPauseMinutesToBiome(minutesToAdd, reasonLabel = '') {
+      const prevUnlockedIds = getUnlockedSpeciesForBiome(appState.currentBiomeIndex).map(s => s.id);
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      appState.biomeMinutesAccumulated += minutesToAdd;
+      appState.totalHistoricalMinutes = (appState.totalHistoricalMinutes || 0) + minutesToAdd;
+      appState.totalSavedWeek += minutesToAdd;
+      appState.weeklyData[6].saved += minutesToAdd;
+      appState.lastUnlockMeta = { tag: reasonLabel || '🌱 Pausa', time: timeStr };
+
+      const nowUnlocked = getUnlockedSpeciesForBiome(appState.currentBiomeIndex);
+      const newlyUnlocked = nowUnlocked.filter(s => !prevUnlockedIds.includes(s.id));
+
+      updateAllUI();
+      renderGardenAndFauna(newlyUnlocked.length > 0 ? newlyUnlocked[newlyUnlocked.length - 1].id : null);
+
+      if (newlyUnlocked.length > 0) {
+        const lastNew = newlyUnlocked[newlyUnlocked.length - 1];
+        appState.selectedSpeciesId = lastNew.id;
+        updateInspectorBar(lastNew);
+        playChimeFeedback(587);
+        showToast(`Nuova specie nell'Erbario: ${lastNew.icon} ${lastNew.name}!`, lastNew.icon);
+      } else if (reasonLabel) {
+        playChimeFeedback(528);
+        showToast(`+${formatMinutes(minutesToAdd)} [${reasonLabel}] aggiunti al bosco 🌿`);
+      }
+
+      saveState();
+      checkHabitatCompletion();
+    }
+
+    function simulateAddPauseMinutes(mins) {
+      const tagLabel = appState.activeTag ? `${appState.activeTag.emoji} ${appState.activeTag.label}` : 'Pausa';
+      addPauseMinutesToBiome(mins, tagLabel);
+    }
+
+    function checkHabitatCompletion() {
+      const activeBiome = BIOMES_PROGRESSION[appState.currentBiomeIndex] || BIOMES_PROGRESSION[0];
+      if (appState.biomeMinutesAccumulated >= activeBiome.targetMinutes) {
+        const alreadySaved = appState.completedPostcards.some(p => p.level === activeBiome.level);
+        if (!alreadySaved) {
+          appState.completedPostcards.push({
+            level: activeBiome.level,
+            name: activeBiome.name,
+            icon: activeBiome.icon,
+            targetMinutes: activeBiome.targetMinutes,
+            date: new Date().toLocaleDateString('it-IT', { day: '2-digit', month: 'short', year: 'numeric' }),
+            speciesSnapshot: JSON.parse(JSON.stringify(activeBiome.species))
+          });
+          saveState();
+        }
+        setTimeout(() => {
+          openPostcardForCurrentBiome(true);
+        }, 700);
+      }
+    }
+
+    function openPostcardForCurrentBiome(isLevelUpCelebration = false, customSnapshot = null) {
+      const biome = customSnapshot
+        ? BIOMES_PROGRESSION.find(b => b.level === customSnapshot.level) || BIOMES_PROGRESSION[0]
+        : BIOMES_PROGRESSION[appState.currentBiomeIndex] || BIOMES_PROGRESSION[0];
+
+      const speciesToDraw = customSnapshot
+        ? customSnapshot.speciesSnapshot
+        : getUnlockedSpeciesForBiome(appState.currentBiomeIndex);
+
+      const dateStr = customSnapshot
+        ? customSnapshot.date
+        : new Date().toLocaleDateString('it-IT', { day: '2-digit', month: 'short', year: 'numeric' });
+
+      document.getElementById('postcard-date-badge').textContent = dateStr;
+      document.getElementById('postcard-heading').textContent = `Liv. ${biome.level} • ${biome.name}`;
+      document.getElementById('postcard-sub').textContent = isLevelUpCelebration
+        ? `Hai accumulato ${formatMinutes(biome.targetMinutes)} di quiete e rigenerato tutte le 6 specie reali!`
+        : 'Cartolina fotografica del tuo ecosistema in costruzione.';
+
+      document.getElementById('postcard-caption-title').textContent = `${biome.name} • ${speciesToDraw.length}/6 specie`;
+      document.getElementById('postcard-caption-meta').textContent = `${formatMinutes(customSnapshot ? customSnapshot.targetMinutes : appState.biomeMinutesAccumulated)} • Sereno v1.0 • ${dateStr}`;
+
+      const nextBtn = document.getElementById('postcard-next-btn');
+      if (isLevelUpCelebration) {
+        const nextBiome = BIOMES_PROGRESSION[appState.currentBiomeIndex + 1];
+        nextBtn.textContent = nextBiome
+          ? `Inizia nuovo habitat da zero: Liv. ${nextBiome.level} ${nextBiome.name} →`
+          : 'Inizia nuovo ciclo da zero →';
+        nextBtn.onclick = startNextHabitatFromScratch;
+      } else {
+        nextBtn.textContent = 'Torna al tuo Bosco →';
+        nextBtn.onclick = () => document.getElementById('postcard-modal').classList.add('hidden');
+      }
+
+      renderPostcardOnCanvas(biome, speciesToDraw);
+      document.getElementById('postcard-modal').classList.remove('hidden');
+      if (isLevelUpCelebration) playChimeFeedback(528);
+    }
+
+    function renderPostcardOnCanvas(biome, speciesList) {
+      const canvas = document.getElementById('postcard-canvas');
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
+      skyGrad.addColorStop(0, biome.skyColors[0]);
+      skyGrad.addColorStop(1, biome.skyColors[1]);
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.beginPath();
+      ctx.arc(w - 95, 65, 34, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 253, 247, 0.78)';
+      ctx.fill();
+
+      const scaleX = w / 360;
+      const scaleY = h / 225;
+
+      ctx.fillStyle = biome.hills[0];
+      ctx.beginPath();
+      ctx.moveTo(0, 152 * scaleY);
+      ctx.quadraticCurveTo(85 * scaleX, 126 * scaleY, 175 * scaleX, 146 * scaleY);
+      ctx.quadraticCurveTo(270 * scaleX, 160 * scaleY, w, 138 * scaleY);
+      ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+
+      ctx.fillStyle = biome.hills[1];
+      ctx.beginPath();
+      ctx.moveTo(0, 170 * scaleY);
+      ctx.quadraticCurveTo(120 * scaleX, 152 * scaleY, 240 * scaleX, 168 * scaleY);
+      ctx.lineTo(w, 162 * scaleY); ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+
+      ctx.fillStyle = biome.hills[2];
+      ctx.beginPath();
+      ctx.moveTo(0, 190 * scaleY);
+      ctx.quadraticCurveTo(180 * scaleX, 175 * scaleY, w, 190 * scaleY);
+      ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+
+      speciesList.forEach(sp => {
+        const px = sp.x * scaleX;
+        const py = sp.y * scaleY;
+        ctx.save();
+        ctx.translate(px, py);
+        if (sp.kind === 'fauna') {
+          ctx.font = '26px sans-serif';
+          ctx.fillText(sp.icon, -12, 0);
+        } else if (sp.svgType === 'oak' || sp.svgType === 'pine') {
+          ctx.fillStyle = '#6D4C3D';
+          ctx.fillRect(-4, -22, 8, 22);
+          ctx.fillStyle = sp.color;
+          ctx.beginPath();
+          ctx.arc(0, -38, 22, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = sp.color;
+          ctx.beginPath();
+          ctx.arc(0, -14, 11, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      });
+
+      ctx.fillStyle = 'rgba(44, 66, 51, 0.85)';
+      ctx.beginPath();
+      ctx.roundRect(18, 18, 265, 34, 17);
+      ctx.fill();
+      ctx.fillStyle = '#F7F5F0';
+      ctx.font = 'bold 14px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`🌿 Sereno • Liv. ${biome.level} ${biome.name}`, 32, 40);
+    }
+
+    function downloadPostcardPNG() {
+      try {
+        const canvas = document.getElementById('postcard-canvas');
+        const link = document.createElement('a');
+        const biome = BIOMES_PROGRESSION[appState.currentBiomeIndex] || BIOMES_PROGRESSION[0];
+        link.download = `sereno_liv${biome.level}_${biome.id}.png`;
+        link.href = canvas.toDataURL('image/png');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast('Cartolina PNG scaricata sul dispositivo! 📸', '✅');
+      } catch (e) {
+        showToast('Immagine pronta per lo screenshot 📸');
+      }
+    }
+
+    function sharePostcardResult() {
+      const biome = BIOMES_PROGRESSION[appState.currentBiomeIndex] || BIOMES_PROGRESSION[0];
+      const shareText = `Ho completato al 100% il bioma "${biome.name}" (Livello ${biome.level} • ${formatMinutes(biome.targetMinutes)}) su Sereno sbloccando tutte le sue 6 specie reali! 🌱`;
+      if (navigator.share) {
+        navigator.share({ title: 'Sereno — Ecosistema Conquistato', text: shareText }).catch(() => {});
+      } else {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = shareText;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast('Messaggio di conquista copiato negli appunti! 📤');
+      }
+    }
+
+    function startNextHabitatFromScratch() {
+      document.getElementById('postcard-modal').classList.add('hidden');
+      if (appState.currentBiomeIndex < BIOMES_PROGRESSION.length - 1) {
+        appState.currentBiomeIndex += 1;
+      } else {
+        appState.currentBiomeIndex = 0;
+      }
+      appState.biomeMinutesAccumulated = 0;
+      appState.selectedSpeciesId = null;
+
+      saveState();
+      applyCircadianAndWeather();
+      renderGardenAndFauna();
+      updateAllUI();
+      document.getElementById('selected-plant-info').innerHTML = `
+        <span class="font-bold text-salvia">Terreno Vergine:</span> <span class="text-testoTenue">Accumula pause per far nascere la 1ª specie</span>
+      `;
+      const newBiome = BIOMES_PROGRESSION[appState.currentBiomeIndex];
+      playChimeFeedback(528);
+      showToast(`Liv. ${newBiome.level}: ${newBiome.name} (${formatMinutes(newBiome.targetMinutes)}) iniziato da zero! 🌱`, newBiome.icon);
+    }
+
+    // =========================================================================
+    // 3. ERBARIO & FAUNA SPECIFICO PER HABITAT CON CAROSELLO - / + E BLUR
+    // =========================================================================
+    function openHerbarium(targetBiomeIdx = null) {
+      herbariumSelectedBiomeIdx = targetBiomeIdx !== null ? targetBiomeIdx : appState.currentBiomeIndex;
+      herbariumCarouselOffset = Math.min(
+        Math.max(0, BIOMES_PROGRESSION.length - 4),
+        herbariumSelectedBiomeIdx
+      );
+      renderHerbariumModal();
+      document.getElementById('herbarium-modal').classList.remove('hidden');
+    }
+
+    function closeHerbarium() {
+      document.getElementById('herbarium-modal').classList.add('hidden');
+    }
+
+    function shiftHerbariumCarousel(delta) {
+      const maxOffset = Math.max(0, BIOMES_PROGRESSION.length - 4);
+      herbariumCarouselOffset = Math.min(maxOffset, Math.max(0, herbariumCarouselOffset + delta));
+      renderHerbariumModal();
+    }
+
+    function selectHerbariumHabitat(idx) {
+      herbariumSelectedBiomeIdx = idx;
+      renderHerbariumModal();
+    }
+
+    function renderHerbariumModal() {
+      const strip = document.getElementById('herbarium-habitat-strip');
+      const visibleBiomes = BIOMES_PROGRESSION.slice(herbariumCarouselOffset, herbariumCarouselOffset + 4);
+
+      strip.innerHTML = visibleBiomes.map(b => {
+        const idx = b.level - 1;
+        const isConquered = idx < appState.currentBiomeIndex || appState.completedPostcards.some(p => p.level === b.level);
+        const isFuture = idx > appState.currentBiomeIndex;
+        const isSelected = idx === herbariumSelectedBiomeIdx;
+
+        return `
+          <button onclick="selectHerbariumHabitat(${idx})"
+                  class="py-1 px-1 rounded-xl border text-center transition flex flex-col items-center justify-center relative ${
+                    isSelected
+                      ? 'border-salvia bg-salvia/15 shadow-sm'
+                      : isFuture
+                        ? 'border-cremaScuro bg-crema/40 opacity-45 hover:opacity-75'
+                        : 'border-cremaScuro bg-white'
+                  }">
+            <span class="text-sm leading-none">${b.icon}</span>
+            <span class="text-[8px] font-bold mt-0.5 truncate w-full ${isSelected ? 'text-muschio' : 'text-testoTenue'}">
+              Liv.${b.level} ${isFuture ? '🔒' : isConquered ? '✓' : ''}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('herbarium-prev-btn').disabled = herbariumCarouselOffset === 0;
+      document.getElementById('herbarium-prev-btn').style.opacity = herbariumCarouselOffset === 0 ? '0.35' : '1';
+      document.getElementById('herbarium-next-btn').disabled = herbariumCarouselOffset >= BIOMES_PROGRESSION.length - 4;
+      document.getElementById('herbarium-next-btn').style.opacity = herbariumCarouselOffset >= BIOMES_PROGRESSION.length - 4 ? '0.35' : '1';
+
+      const biome = BIOMES_PROGRESSION[herbariumSelectedBiomeIdx] || BIOMES_PROGRESSION[0];
+      const isConquered = herbariumSelectedBiomeIdx < appState.currentBiomeIndex || appState.completedPostcards.some(p => p.level === biome.level);
+      const isCurrent = herbariumSelectedBiomeIdx === appState.currentBiomeIndex;
+
+      document.getElementById('herbarium-biome-title').textContent = `Liv. ${biome.level} • ${biome.name}`;
+      document.getElementById('herbarium-biome-subtitle').textContent = `Traguardo: ${formatMinutes(biome.targetMinutes)} • ${biome.hint}`;
+
+      let unlockedCount = 0;
+      const grid = document.getElementById('herbarium-grid');
+
+      grid.innerHTML = biome.species.map(sp => {
+        const isSpeciesUnlocked = isConquered || (isCurrent && appState.biomeMinutesAccumulated >= sp.reqMinutes);
+        if (isSpeciesUnlocked) unlockedCount++;
+
+        const kindLabel = sp.kind === 'fauna' ? 'Fauna' : 'Flora';
+
+        if (isSpeciesUnlocked) {
+          return `
+            <div onclick="openSpeciesDetailFromHerbarium(${herbariumSelectedBiomeIdx}, '${sp.id}')"
+                 class="p-2 rounded-2xl border bg-white border-salvia/30 shadow-card flex flex-col justify-between cursor-pointer active:scale-[0.98] transition">
+              <div class="flex items-center justify-between">
+                <span class="text-lg leading-none">${sp.icon}</span>
+                <span class="text-[8px] font-bold px-1.5 py-0.5 rounded-full ${sp.kind === 'fauna' ? 'bg-terracotta/15 text-terracotta' : 'bg-salvia/15 text-salvia'}">
+                  ${kindLabel} • ✓
+                </span>
+              </div>
+              <div class="mt-1">
+                <div class="text-[11px] font-bold text-muschio leading-tight truncate">${sp.name}</div>
+                <div class="text-[9px] text-testoTenue leading-tight line-clamp-2 mt-0.5">${sp.bio}</div>
+              </div>
+            </div>
+          `;
+        } else {
+          return `
+            <div class="p-2 rounded-2xl border border-cremaScuro bg-cremaScuro/40 flex flex-col justify-between relative overflow-hidden">
+              <div class="species-locked flex flex-col justify-between h-full pointer-events-none">
+                <div class="flex items-center justify-between">
+                  <span class="text-lg leading-none">${sp.icon}</span>
+                  <span class="text-[8px] font-bold px-1.5 py-0.5 rounded-full bg-gray-200 text-testoTenue">${kindLabel}</span>
+                </div>
+                <div class="mt-1">
+                  <div class="text-[11px] font-bold text-muschio leading-tight truncate">${sp.name}</div>
+                  <div class="text-[9px] text-testoTenue leading-tight line-clamp-2 mt-0.5">${sp.bio}</div>
+                </div>
+              </div>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <span class="bg-muschio/85 text-crema text-[9px] font-bold px-2 py-0.5 rounded-full shadow-sm">
+                  🔒 ${formatMinutes(sp.reqMinutes)}
+                </span>
+              </div>
+            </div>
+          `;
+        }
+      }).join('');
+
+      document.getElementById('herbarium-unlocked-badge').textContent = `${unlockedCount}/6 scoperte`;
+      const footer = document.getElementById('herbarium-footer');
+      footer.innerHTML = isCurrent
+        ? `<span>Progresso attuale: <strong>${formatMinutes(appState.biomeMinutesAccumulated)} / ${formatMinutes(biome.targetMinutes)}</strong></span><span class="font-bold text-salvia">In corso 🌱</span>`
+        : isConquered
+          ? `<span>Ecosistema completato al 100%</span><span class="font-bold text-terracotta">Conquistato ✓</span>`
+          : `<span>Sblocca completando prima i livelli precedenti</span><span class="font-bold text-testoTenue">🔒 Futuro</span>`;
+    }
+
+    function openSpeciesDetailFromHerbarium(biomeIdx, speciesId) {
+      const biome = BIOMES_PROGRESSION[biomeIdx];
+      const sp = biome.species.find(s => s.id === speciesId);
+      if (!sp) return;
+      showSpeciesModal(biome, sp);
+    }
+
+    function showSpeciesModal(biome, sp) {
+      const meta = appState.lastUnlockMeta || { tag: '📖 Lettura', time: '12:00' };
+      document.getElementById('detail-modal-stage').textContent = `${sp.stage} • Liv. ${biome.level}`;
+      document.getElementById('detail-modal-icon').textContent = sp.icon;
+      document.getElementById('detail-modal-title').textContent = sp.name;
+      document.getElementById('detail-modal-time').textContent = `Sbloccato a ${formatMinutes(sp.reqMinutes)} • ${meta.time}`;
+      document.getElementById('detail-modal-origin').textContent = `${meta.tag} • Habitat: ${biome.name}`;
+      document.getElementById('detail-modal-bio').textContent = sp.bio;
+      document.getElementById('plant-detail-modal').classList.remove('hidden');
+    }
+
+    function closePlantDetail() {
+      document.getElementById('plant-detail-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 4. MAPPA CONQUISTA BIOMI
+    // =========================================================================
+    function openBiomesModal() {
+      const grid = document.getElementById('biomes-list-grid');
+      grid.innerHTML = BIOMES_PROGRESSION.map((b, idx) => {
+        const isConquered = idx < appState.currentBiomeIndex || appState.completedPostcards.some(p => p.level === b.level);
+        const isCurrent = idx === appState.currentBiomeIndex;
+        const savedCard = appState.completedPostcards.find(p => p.level === b.level);
+
+        if (isConquered || isCurrent) {
+          return `
+            <div ${savedCard ? `onclick='openSavedPostcard(${b.level})'` : `onclick='closeBiomesModal(); openHerbarium(${idx});'`}
+                 class="p-2 rounded-2xl border cursor-pointer transition ${isCurrent ? 'bg-salvia/15 border-salvia shadow-card' : 'bg-white border-cremaScuro'}">
+              <div class="flex items-center justify-between">
+                <span class="text-base">${b.icon}</span>
+                <span class="text-[8px] font-bold px-1.5 py-0.5 rounded-full ${isCurrent ? 'bg-salvia text-white' : 'bg-terracotta/15 text-terracotta'}">
+                  ${isCurrent ? `${formatMinutes(appState.biomeMinutesAccumulated)}/${formatMinutes(b.targetMinutes)}` : '📸 Cartolina'}
+                </span>
+              </div>
+              <div class="text-[10px] font-bold text-muschio mt-1 truncate">Liv. ${b.level} • ${b.name}</div>
+              <div class="text-[8px] text-testoTenue truncate mt-0.5">${savedCard ? 'Tocca per rivedere foto' : 'Tocca per aprire Erbario'}</div>
+            </div>
+          `;
+        } else {
+          return `
+            <div onclick="closeBiomesModal(); openHerbarium(${idx});"
+                 class="p-2 rounded-2xl border border-transparent bg-cremaScuro/55 opacity-75 cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="text-base">${b.icon}</span>
+                <span class="text-[8px] font-bold px-1.5 py-0.5 rounded-full bg-gray-200 text-testoTenue">
+                  🔒 ${formatMinutes(b.targetMinutes)}
+                </span>
+              </div>
+              <div class="text-[10px] font-bold text-testoTenue mt-1 truncate">Liv. ${b.level} • ${b.name}</div>
+              <div class="text-[8px] text-testoTenue truncate mt-0.5">Sbircia specie future</div>
+            </div>
+          `;
+        }
+      }).join('');
+
+      document.getElementById('biomes-modal').classList.remove('hidden');
+    }
+
+    function openSavedPostcard(levelNum) {
+      const snap = appState.completedPostcards.find(p => p.level === levelNum);
+      if (!snap) return;
+      closeBiomesModal();
+      openPostcardForCurrentBiome(false, snap);
+    }
+
+    function closeBiomesModal() {
+      document.getElementById('biomes-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 5. RENDERING SCENA SVG DEL BIOMA ATTIVO
+    // =========================================================================
+    function buildFloraSVGMarkup(sp, idx, isNew, interactive) {
+      const animClass = isNew ? 'plant-new' : 'plant-sway';
+      const delayStyle = isNew ? '' : `style="animation-delay: ${(idx * 0.4) % 3}s"`;
+      const clickAttr = interactive ? `onclick="inspectSpeciesInGarden('${sp.id}')" style="cursor:pointer;"` : '';
+      let inner = '';
+
+      if (sp.svgType === 'moss') {
+        inner = `
+          <ellipse cx="0" cy="-3" rx="15" ry="5" fill="${sp.color}"/>
+          <ellipse cx="-6" cy="-5" rx="7" ry="4" fill="#639A67"/>
+          <ellipse cx="6" cy="-4" rx="6" ry="3.5" fill="#3B6E4C"/>
+        `;
+      } else if (sp.svgType === 'grass') {
+        inner = `
+          <path d="M-4,0 Q-8,-14 -12,-20" stroke="${sp.color}" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <path d="M0,0 Q0,-18 2,-25" stroke="#4A7C59" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path d="M4,0 Q9,-13 13,-18" stroke="${sp.color}" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <circle cx="2" cy="-26" r="3" fill="${sp.color}"/>
+        `;
+      } else if (sp.svgType === 'shrub') {
+        inner = `
+          <circle cx="-8" cy="-10" r="9" fill="${sp.color}"/>
+          <circle cx="8" cy="-9" r="8.5" fill="${sp.color}"/>
+          <circle cx="0" cy="-16" r="10.5" fill="#4A7C59"/>
+          <circle cx="-4" cy="-15" r="2.2" fill="#E2A482"/>
+          <circle cx="5" cy="-12" r="2.2" fill="#E2A482"/>
+        `;
+      } else if (sp.svgType === 'cactus') {
+        inner = `
+          <rect x="-4" y="-32" width="8" height="32" rx="4" fill="${sp.color}"/>
+          <path d="M-4,-18 L-11,-18 L-11,-26" stroke="${sp.color}" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+          <path d="M4,-14 L11,-14 L11,-22" stroke="${sp.color}" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+          <circle cx="0" cy="-34" r="3.8" fill="#E2A482"/>
+        `;
+      } else if (sp.svgType === 'pine') {
+        inner = `
+          <rect x="-3" y="-14" width="6" height="14" rx="2" fill="#6D4C3D"/>
+          <polygon points="0,-54 -18,-26 18,-26" fill="${sp.color}"/>
+          <polygon points="0,-42 -22,-12 22,-12" fill="${sp.color}" opacity="0.92"/>
+        `;
+      } else if (sp.svgType === 'oak') {
+        inner = `
+          <rect x="-3.5" y="-18" width="7" height="18" rx="2.5" fill="#735343"/>
+          <circle cx="-10" cy="-26" r="12" fill="${sp.color}"/>
+          <circle cx="10" cy="-25" r="11" fill="${sp.color}"/>
+          <circle cx="0" cy="-35" r="14" fill="${sp.color}" opacity="0.95"/>
+        `;
+      } else {
+        inner = `
+          <path d="M0,0 Q2,-12 0,-22" stroke="#3B5943" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <circle cx="0" cy="-24" r="7" fill="${sp.color}"/>
+          <circle cx="0" cy="-24" r="2.6" fill="#FFFDF7"/>
+        `;
+      }
+
+      return `
+        <g ${clickAttr} transform="translate(${sp.x}, ${sp.y})">
+          <g class="${animClass}" ${delayStyle}>${inner}</g>
+        </g>
+      `;
+    }
+
+    function renderGardenAndFauna(newlyUnlockedId = null) {
+      const floraLayer = document.getElementById('garden-flora-layer');
+      const faunaLayer = document.getElementById('forest-fauna-layer');
+      floraLayer.innerHTML = '';
+      faunaLayer.innerHTML = '';
+
+      const unlocked = getUnlockedSpeciesForBiome(appState.currentBiomeIndex);
+
+      unlocked.forEach((sp, idx) => {
+        const isNew = newlyUnlockedId === sp.id;
+        if (sp.kind === 'flora') {
+          floraLayer.insertAdjacentHTML('beforeend', buildFloraSVGMarkup(sp, idx, isNew, true));
+        } else {
+          const animClass = sp.svgType === 'butterfly' || sp.svgType === 'bird' ? 'butterfly-fly' : 'plant-sway';
+          faunaLayer.insertAdjacentHTML('beforeend', `
+            <g onclick="inspectSpeciesInGarden('${sp.id}')" style="cursor:pointer;" transform="translate(${sp.x}, ${sp.y})">
+              <g class="${animClass}">
+                <circle cx="0" cy="-6" r="12" fill="#FFFFFF" opacity="0.22"/>
+                <text x="0" y="0" text-anchor="middle" font-size="18">${sp.icon}</text>
+              </g>
+            </g>
+          `);
+        }
+      });
+    }
+
+    function updateInspectorBar(sp) {
+      if (!sp) return;
+      appState.selectedSpeciesId = sp.id;
+      document.getElementById('selected-plant-info').innerHTML = `
+        <span class="font-bold text-muschio">${sp.icon} ${sp.name}:</span> <span class="text-testoTenue">${sp.bio}</span>
+      `;
+    }
+
+    function updateInspectorBarForLatestUnlocked() {
+      const unlocked = getUnlockedSpeciesForBiome(appState.currentBiomeIndex);
+      if (unlocked.length > 0) {
+        updateInspectorBar(unlocked[unlocked.length - 1]);
+      }
+    }
+
+    function inspectSpeciesInGarden(speciesId) {
+      const biome = BIOMES_PROGRESSION[appState.currentBiomeIndex] || BIOMES_PROGRESSION[0];
+      const sp = biome.species.find(s => s.id === speciesId);
+      if (!sp) return;
+      updateInspectorBar(sp);
+      playChimeFeedback(528);
+      showSpeciesModal(biome, sp);
+    }
+
+    function openSelectedPlantDetail() {
+      const biome = BIOMES_PROGRESSION[appState.currentBiomeIndex] || BIOMES_PROGRESSION[0];
+      const unlocked = getUnlockedSpeciesForBiome(appState.currentBiomeIndex);
+      if (unlocked.length === 0) {
+        showToast('Accumula pause per sbloccare la 1ª specie reale 🌱');
+        return;
+      }
+      const sp = unlocked.find(s => s.id === appState.selectedSpeciesId) || unlocked[unlocked.length - 1];
+      showSpeciesModal(biome, sp);
+    }
+
+    function selectSessionTag(label, emoji, btnEl) {
+      appState.activeTag = { label, emoji };
+      document.querySelectorAll('.tag-btn').forEach(b => {
+        b.classList.remove('active-tag', 'bg-salvia', 'text-white', 'font-bold');
+        b.classList.add('bg-crema', 'text-testoTenue', 'font-semibold');
+      });
+      btnEl.classList.add('active-tag', 'bg-salvia', 'text-white', 'font-bold');
+      btnEl.classList.remove('bg-crema', 'text-testoTenue', 'font-semibold');
+
+      document.getElementById('prep-selected-tag-badge').textContent = `${emoji} ${label}`;
+      document.getElementById('active-session-tag-pill').textContent = `${emoji} ${label}`;
+    }
+
+    // =========================================================================
+    // 6. MOTORE AUDIO PROCEDURALE (6 PAESAGGI SONORI + SINCRONIA METEO)
+    // =========================================================================
+    let audioCtx = null;
+    let isSoundPlaying = false;
+    let currentSoundType = 'rain';
+    let activeAudioNodes = [];
+    let audioInterval = null;
+
+    const SOUND_NAMES = {
+      rain: 'Pioggia',
+      wind: 'Vento',
+      stream: 'Ruscello',
+      fire: 'Camino',
+      night: 'Notte',
+      chimes: '432Hz'
+    };
+
+    function initAudioContext() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function stopSoundscape() {
+      activeAudioNodes.forEach(n => {
+        try { n.stop(); } catch (e) {}
+        try { n.disconnect(); } catch (e) {}
+      });
+      activeAudioNodes = [];
+      clearInterval(audioInterval);
+      isSoundPlaying = false;
+      document.getElementById('sound-status-label').textContent = 'Spento';
+    }
+
+    function startSoundscape(type) {
+      stopSoundscape();
+      initAudioContext();
+      isSoundPlaying = true;
+      currentSoundType = type;
+
+      if (type === 'rain' && currentWeatherType !== 'rain') {
+        setWeatherType('rain', false);
+      }
+
+      const masterGain = audioCtx.createGain();
+      masterGain.gain.setValueAtTime(0.01, audioCtx.currentTime);
+      masterGain.gain.exponentialRampToValueAtTime(0.14, audioCtx.currentTime + 1.0);
+      masterGain.connect(audioCtx.destination);
+
+      if (type === 'rain' || type === 'wind' || type === 'stream') {
+        const bufferSize = audioCtx.sampleRate * 2;
+        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.997 * b0 + white * 0.029;
+          b1 = 0.985 * b1 + white * 0.032;
+          b2 = 0.950 * b2 + white * 0.048;
+          output[i] = (b0 + b1 + b2 + white * 0.18) * 0.5;
+        }
+        const source = audioCtx.createBufferSource();
+        source.buffer = noiseBuffer;
+        source.loop = true;
+
+        const filter = audioCtx.createBiquadFilter();
+        if (type === 'rain') {
+          filter.type = 'lowpass';
+          filter.frequency.value = 850;
+        } else if (type === 'stream') {
+          filter.type = 'bandpass';
+          filter.frequency.value = 620;
+          filter.Q.value = 1.4;
+        } else {
+          filter.type = 'bandpass';
+          filter.frequency.value = 340;
+          filter.Q.value = 2.6;
+        }
+
+        source.connect(filter);
+        filter.connect(masterGain);
+        source.start();
+        activeAudioNodes.push(source);
+      } else if (type === 'fire') {
+        const bufferSize = audioCtx.sampleRate * 2;
+        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          output[i] = Math.random() > 0.996 ? (Math.random() * 2 - 1) * 0.9 : (Math.random() * 2 - 1) * 0.04;
+        }
+        const source = audioCtx.createBufferSource();
+        source.buffer = noiseBuffer;
+        source.loop = true;
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 650;
+        source.connect(filter);
+        filter.connect(masterGain);
+        source.start();
+        activeAudioNodes.push(source);
+      } else if (type === 'night') {
+        audioInterval = setInterval(() => {
+          if (!isSoundPlaying) return;
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = 3800 + Math.random() * 400;
+          g.gain.setValueAtTime(0.001, audioCtx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.02, audioCtx.currentTime + 0.05);
+          g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.25);
+          osc.connect(g);
+          g.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.28);
+        }, 1600);
+      } else {
+        const freqs = [216, 324, 432];
+        freqs.forEach(f => {
+          const osc = audioCtx.createOscillator();
+          osc.type = 'sine';
+          osc.frequency.value = f;
+          const oscGain = audioCtx.createGain();
+          oscGain.gain.value = 0.22;
+          osc.connect(oscGain);
+          oscGain.connect(masterGain);
+          osc.start();
+          activeAudioNodes.push(osc);
+        });
+      }
+
+      document.getElementById('sound-status-label').textContent = `${SOUND_NAMES[type]} attivo 🔊`;
+    }
+
+    function selectSound(type, btnEl) {
+      if (isSoundPlaying && currentSoundType === type) {
+        stopSoundscape();
+        btnEl.classList.remove('bg-salvia/10', 'text-muschio', 'font-semibold', 'border-salvia');
+        btnEl.classList.add('bg-crema', 'text-testoTenue', 'font-medium', 'border-transparent');
+        showToast('Suono ambientale fermato', '🔇');
+        return;
+      }
+
+      document.querySelectorAll('.sound-pill').forEach(b => {
+        b.classList.remove('bg-salvia/10', 'text-muschio', 'font-semibold', 'border-salvia');
+        b.classList.add('bg-crema', 'text-testoTenue', 'font-medium', 'border-transparent');
+      });
+      btnEl.classList.add('bg-salvia/10', 'text-muschio', 'font-semibold', 'border-salvia');
+      btnEl.classList.remove('bg-crema', 'text-testoTenue', 'font-medium', 'border-transparent');
+      startSoundscape(type);
+      showToast(`Paesaggio sonoro: ${SOUND_NAMES[type]}`, '🔊');
+    }
+
+    function toggleReadingAmbientAudio() {
+      if (isSoundPlaying) {
+        stopSoundscape();
+        showToast('Sottofondo audio fermato', '🔇');
+      } else {
+        startSoundscape('rain');
+        showToast('Pioggia rilassante attivata per la lettura 🌧️', '🔊');
+      }
+    }
+
+    function playChimeFeedback(freq = 528) {
+      try {
+        initAudioContext();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.1);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 1.15);
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 7. TIMER FOCUS DINAMICO (ESPANDE IL BOSCO ALL'AVVIO)
+    // =========================================================================
+    let selectedDurationMinutes = 15;
+    let timerSeconds = 15 * 60;
+    let remainingSeconds = timerSeconds;
+    let timerInterval = null;
+    let isTimerRunning = false;
+
+    function updateTimerDisplays() {
+      document.getElementById('prep-timer-display').textContent = formatMinutes(selectedDurationMinutes);
+
+      if (remainingSeconds >= 3600) {
+        const h = Math.floor(remainingSeconds / 3600);
+        const m = Math.floor((remainingSeconds % 3600) / 60);
+        document.getElementById('active-timer-display').textContent = `${h}h${String(m).padStart(2, '0')}m`;
+      } else {
+        const m = Math.floor(remainingSeconds / 60);
+        const s = remainingSeconds % 60;
+        document.getElementById('active-timer-display').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+    }
+
+    function setQuickTimer(mins, btnEl = null) {
+      selectedDurationMinutes = mins;
+      timerSeconds = mins * 60;
+      remainingSeconds = timerSeconds;
+      updateTimerDisplays();
+
+      if (btnEl) {
+        document.querySelectorAll('.dur-btn').forEach(b => {
+          b.classList.remove('active-dur', 'bg-salvia', 'text-white', 'font-bold', 'shadow-sm');
+          b.classList.add('bg-crema');
+        });
+        btnEl.classList.add('active-dur', 'bg-salvia', 'text-white', 'font-bold', 'shadow-sm');
+        btnEl.classList.remove('bg-crema');
+      }
+    }
+
+    function startPauseSession() {
+      remainingSeconds = selectedDurationMinutes * 60;
+      timerSeconds = remainingSeconds;
+      isTimerRunning = true;
+
+      const tag = appState.activeTag || { label: 'Lettura', emoji: '📖' };
+      document.getElementById('active-session-tag-pill').textContent = `${tag.emoji} ${tag.label}`;
+      document.getElementById('active-pause-resume-btn').textContent = '⏸';
+
+      updateTimerDisplays();
+      setAccordionLayoutMode(true); // Espande il Bosco e riduce il Selettore!
+      playChimeFeedback(432);
+      showToast(`Pausa avviata (${formatMinutes(selectedDurationMinutes)}): il tuo bosco cresce 🌿`);
+
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!isTimerRunning) return;
+        remainingSeconds--;
+        updateTimerDisplays();
+
+        if (remainingSeconds <= 0) {
+          completeActiveSessionNow();
+        }
+      }, 1000);
+    }
+
+    function togglePauseResumeActive() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('active-pause-resume-btn').textContent = isTimerRunning ? '⏸' : '▶';
+    }
+
+    function completeActiveSessionNow() {
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      setAccordionLayoutMode(false); // Torna al Selettore espanso
+
+      const tagLabel = appState.activeTag ? `${appState.activeTag.emoji} ${appState.activeTag.label}` : 'Pausa Consapevole';
+      addPauseMinutesToBiome(selectedDurationMinutes, tagLabel);
+    }
+
+    function cancelActiveSession() {
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      remainingSeconds = timerSeconds;
+      updateTimerDisplays();
+      setAccordionLayoutMode(false); // Torna al Selettore espanso
+      showToast('Pausa interrotta, tornato al selettore', '↺');
+    }
+
+    // =========================================================================
+    // 8. SEZIONE PRATICHE GUIDATE
+    // =========================================================================
+    const GUIDED_PRACTICES = {
+      anchor: {
+        category: 'Meditazione',
+        title: 'Ancoraggio al Respiro',
+        subtitle: 'Centratura rapida',
+        durationSec: 60,
+        steps: [
+          'Appoggia i piedi a terra e lascia cadere le spalle verso il basso.',
+          'Inspira profondamente dal naso per 4 secondi sentendo l’aria fresca.',
+          'Espira lentamente dalla bocca lasciando andare la fretta.',
+          'Nota come la mente torna calma e presente qui, ora.'
+        ]
+      },
+      forest_grounding: {
+        category: 'Meditazione',
+        title: 'Radicamento nel Bosco',
+        subtitle: 'Visualizzazione immersiva',
+        durationSec: 90,
+        steps: [
+          'Immagina di camminare su un sentiero soffice di muschio e foglie.',
+          'Ascolta il fruscio leggero delle fronde mosse dal vento.',
+          'Ogni pensiero superfluo si posa a terra come una foglia d’autunno.',
+          'Senti la stabilità silenziosa degli alberi intorno a te.'
+        ]
+      },
+      body_scan: {
+        category: 'Rilassamento',
+        title: 'Body Scan & Rilascio Occhi',
+        subtitle: 'Scarico tensione digitale',
+        durationSec: 75,
+        steps: [
+          'Rilassa i muscoli intorno agli occhi e distendi la fronte.',
+          'Sciogli la mandibola e lascia che la lingua riposi morbida.',
+          'Abbassa le spalle lontano dalle orecchie, liberando il collo.',
+          'Senti le mani e le braccia pesanti e completamente riposate.'
+        ]
+      },
+      evening_release: {
+        category: 'Rilassamento',
+        title: 'Distensione 4-7-8',
+        subtitle: 'Calma del sistema nervoso',
+        durationSec: 80,
+        steps: [
+          'Inspira silenziosamente dal naso contando fino a 4.',
+          'Trattieni il respiro con dolcezza per 7 secondi.',
+          'Espira completamente con un soffio lento per 8 secondi.',
+          'Ripeti questo ritmo lento lasciando che il corpo si abbandoni.'
+        ]
+      },
+      quick_reset: {
+        category: 'Reset Rapido',
+        title: 'Reset Silenzioso',
+        subtitle: 'Pausa anti-sovraccarico',
+        durationSec: 45,
+        steps: [
+          'Allontana lo sguardo dallo schermo per qualche secondo.',
+          'Fai tre respiri lenti, profondi e senza alcuno sforzo.',
+          'Ricorda: non devi rispondere a tutto adesso. Sei al sicuro.'
+        ]
+      }
+    };
+
+    let activeGuided = null;
+    let guidedRemaining = 0;
+    let guidedInterval = null;
+    let isGuidedPaused = false;
+
+    function startGuidedPractice(key) {
+      const p = GUIDED_PRACTICES[key];
+      if (!p) return;
+      activeGuided = p;
+      guidedRemaining = p.durationSec;
+      isGuidedPaused = false;
+
+      document.getElementById('guided-category-badge').textContent = p.category;
+      document.getElementById('guided-player-title').textContent = p.title;
+      document.getElementById('guided-player-subtitle').textContent = p.subtitle;
+      document.getElementById('guided-play-pause-btn').textContent = '⏸ Pausa Pratica';
+
+      updateGuidedUI();
+      document.getElementById('guided-player-overlay').classList.remove('hidden');
+      playChimeFeedback(432);
+
+      clearInterval(guidedInterval);
+      guidedInterval = setInterval(() => {
+        if (isGuidedPaused) return;
+        guidedRemaining--;
+        updateGuidedUI();
+        if (guidedRemaining <= 0) finishGuidedSessionEarly();
+      }, 1000);
+    }
+
+    function updateGuidedUI() {
+      if (!activeGuided) return;
+      const total = activeGuided.durationSec;
+      const elapsed = total - guidedRemaining;
+      const m = Math.floor(guidedRemaining / 60);
+      const s = guidedRemaining % 60;
+      document.getElementById('guided-timer-text').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+
+      const stepCount = activeGuided.steps.length;
+      const currentStepIdx = Math.min(stepCount - 1, Math.floor((elapsed / total) * stepCount));
+      document.getElementById('guided-step-indicator').textContent = `Fase ${currentStepIdx + 1} di ${stepCount}`;
+      document.getElementById('guided-voice-prompt').textContent = `"${activeGuided.steps[currentStepIdx]}"`;
+      document.getElementById('guided-progress-bar').style.width = `${Math.min(100, (elapsed / total) * 100)}%`;
+    }
+
+    function toggleGuidedPlayback() {
+      isGuidedPaused = !isGuidedPaused;
+      document.getElementById('guided-play-pause-btn').textContent = isGuidedPaused ? '▶ Riprendi' : '⏸ Pausa Pratica';
+    }
+
+    function closeGuidedPlayer() {
+      clearInterval(guidedInterval);
+      document.getElementById('guided-player-overlay').classList.add('hidden');
+    }
+
+    function finishGuidedSessionEarly() {
+      closeGuidedPlayer();
+      if (!activeGuided) return;
+      addPauseMinutesToBiome(15, activeGuided.title);
+    }
+
+    // =========================================================================
+    // 9. RIFUGIO LETTURA & AUDIOLIBRI
+    // =========================================================================
+    const BOOK_EXCERPTS = [
+      {
+        title: 'Walden — Vita nei boschi',
+        author: 'Henry David Thoreau',
+        text: '"Andai nei boschi perché desideravo vivere con saggezza, per affrontare solo i fatti essenziali della vita, e per vedere se non fossi capace di imparare quanto essa aveva da insegnarmi, e per non scoprire, in punto di morte, che non ero vissuto."'
+      },
+      {
+        title: 'Pensieri (Colloqui con sé stesso)',
+        author: 'Marco Aurelio',
+        text: '"In nessun luogo l’uomo trova un rifugio più tranquillo e meno turbato che nella propria anima. Concediti spesso questo ritiro e rinnova te stesso con brevi pensieri essenziali."'
+      }
+    ];
+
+    const AUDIOBOOKS = [
+      {
+        title: 'Il Sentiero del Silenzio',
+        chapter: 'Cap. 1 • La quiete del mattino',
+        text: 'Camminare tra gli alberi antichi insegna che nulla in natura ha fretta, eppure tutto si compie. Lascia che il rumore del mondo resti fuori da questo momento.'
+      },
+      {
+        title: 'Lettere sulla Calma',
+        chapter: 'Lettera IV • Il valore del tempo',
+        text: 'Non abbiamo poco tempo, ma ne perdiamo molto in occupazioni che non nutrono lo spirito. Custodisci le tue ore come il bene più prezioso.'
+      }
+    ];
+
+    let currentAudiobookIdx = 0;
+    let isAudiobookSpeaking = false;
+
+    function switchReadingMode(mode, btnEl) {
+      document.querySelectorAll('.read-mode-tab').forEach(b => {
+        b.classList.remove('bg-white', 'text-muschio', 'font-bold', 'shadow-sm');
+        b.classList.add('text-testoTenue', 'font-semibold');
+      });
+      btnEl.classList.add('bg-white', 'text-muschio', 'font-bold', 'shadow-sm');
+      btnEl.classList.remove('text-testoTenue', 'font-semibold');
+
+      if (mode === 'read') {
+        document.getElementById('reading-view-read').classList.remove('hidden');
+        document.getElementById('reading-view-audio').classList.add('hidden');
+      } else {
+        document.getElementById('reading-view-read').classList.add('hidden');
+        document.getElementById('reading-view-audio').classList.remove('hidden');
+      }
+    }
+
+    function loadBookExcerpt(idx) {
+      const ex = BOOK_EXCERPTS[idx];
+      document.getElementById('book-excerpt-title').textContent = ex.title;
+      document.getElementById('book-excerpt-author').textContent = ex.author;
+      document.getElementById('book-excerpt-text').textContent = ex.text;
+
+      document.querySelectorAll('.excerpt-btn').forEach((b, i) => {
+        if (i === idx) {
+          b.classList.add('bg-salvia', 'text-white', 'font-bold');
+          b.classList.remove('bg-crema', 'text-testoTenue');
+        } else {
+          b.classList.remove('bg-salvia', 'text-white', 'font-bold');
+          b.classList.add('bg-crema', 'text-testoTenue');
+        }
+      });
+    }
+
+    function completeReadingExcerpt() {
+      addPauseMinutesToBiome(15, '📖 Lettura Estratto');
+    }
+
+    function logPaperBookPages() {
+      appState.bookPagesRead += 10;
+      addPauseMinutesToBiome(20, '📖 +10 Pagine Libro');
+    }
+
+    function selectAudiobook(idx) {
+      stopAudiobookSpeech();
+      currentAudiobookIdx = idx;
+      const ab = AUDIOBOOKS[idx];
+      document.getElementById('audiobook-title').textContent = ab.title;
+      document.getElementById('audiobook-chapter').textContent = ab.chapter;
+      document.getElementById('audiobook-subtitle-text').textContent = `"${ab.text}"`;
+    }
+
+    function toggleAudiobookSpeech() {
+      if (isAudiobookSpeaking) {
+        stopAudiobookSpeech();
+        return;
+      }
+      const ab = AUDIOBOOKS[currentAudiobookIdx];
+      isAudiobookSpeaking = true;
+      document.getElementById('audiobook-play-btn').textContent = '⏸ Pausa Ascolto';
+
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(ab.text);
+        utter.lang = 'it-IT';
+        utter.rate = 0.9;
+        utter.onend = () => stopAudiobookSpeech();
+        window.speechSynthesis.speak(utter);
+      }
+      showToast(`Riproduzione: ${ab.title}`, '🎧');
+    }
+
+    function stopAudiobookSpeech() {
+      isAudiobookSpeaking = false;
+      document.getElementById('audiobook-play-btn').textContent = '▶ Ascolta Capitolo';
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function completeAudiobookChapter() {
+      stopAudiobookSpeech();
+      const ab = AUDIOBOOKS[currentAudiobookIdx];
+      addPauseMinutesToBiome(20, `🎧 Audiolibro: ${ab.title}`);
+    }
+
+    // =========================================================================
+    // 10. BOSCHI DEGLI AMICI NELLA CERCHIA
+    // =========================================================================
+    let activeFriendId = null;
+
+    function renderFriendsList() {
+      const container = document.getElementById('friends-list');
+      container.innerHTML = '';
+
+      appState.friends.forEach(friend => {
+        const card = document.createElement('div');
+        card.className = 'flex items-center justify-between py-2 px-2.5 rounded-xl bg-crema/70 border border-cremaScuro/70';
+        card.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-full bg-salvia/20 flex items-center justify-center font-serif font-bold text-muschio text-xs shrink-0">
+              ${friend.initial}
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="font-bold text-xs text-muschio truncate">${friend.name}</span>
+                <span class="text-[9px] font-bold text-salvia bg-salvia/10 px-1.5 py-0.5 rounded-full">🌿 ${friend.treeCount}</span>
+              </div>
+              <p class="text-[10px] text-testoTenue truncate">${friend.habitatName} • ${friend.status}</p>
+            </div>
+          </div>
+          <button onclick="openFriendForest('${friend.id}')"
+                  class="text-[10px] font-bold px-2.5 py-1.5 rounded-lg bg-salvia hover:bg-muschio text-crema transition shrink-0">
+            Visita Bosco →
+          </button>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function openFriendForest(friendId) {
+      const friend = appState.friends.find(f => f.id === friendId);
+      if (!friend) return;
+      activeFriendId = friendId;
+
+      document.getElementById('friend-modal-habitat-badge').textContent = `Bioma: ${friend.habitatName}`;
+      document.getElementById('friend-modal-avatar').textContent = friend.initial;
+      document.getElementById('friend-modal-name').textContent = `Ecosistema di ${friend.name}`;
+      document.getElementById('friend-modal-status').textContent = `${friend.status} • ${friend.treeCount} vite`;
+      document.getElementById('friend-modal-streak').textContent = `🔥 ${friend.streak} gg`;
+      document.getElementById('friend-tree-count').textContent = friend.treeCount;
+      document.getElementById('friend-first-name').textContent = friend.name.split(' ')[0];
+
+      const floraLayer = document.getElementById('friend-flora-layer');
+      floraLayer.innerHTML = '';
+      friend.forestPlants.forEach((p, idx) => {
+        floraLayer.insertAdjacentHTML('beforeend', buildFloraSVGMarkup(p, idx, false, false));
+      });
+
+      const livesEl = document.getElementById('friend-recent-lives');
+      livesEl.innerHTML = friend.recentLives.map(l => `
+        <div class="bg-crema/70 p-2 rounded-xl text-center">
+          <div class="text-base leading-none">${l.icon}</div>
+          <div class="text-[10px] font-bold text-muschio mt-1 truncate">${l.title}</div>
+          <div class="text-[9px] text-testoTenue truncate">${l.detail}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('friend-forest-modal').classList.remove('hidden');
+    }
+
+    function closeFriendForest() {
+      document.getElementById('friend-forest-modal').classList.add('hidden');
+    }
+
+    function waterFriendForest() {
+      const friend = appState.friends.find(f => f.id === activeFriendId);
+      if (!friend) return;
+      friend.treeCount += 1;
+      friend.forestPlants.push({ svgType: 'flower', x: 95 + (friend.treeCount * 23) % 210, y: 204, color: '#E2A482' });
+      saveState();
+      openFriendForest(activeFriendId);
+      renderFriendsList();
+      playChimeFeedback(528);
+      showToast(`Hai inviato una brezza gentile e piantato un fiore nel bosco di ${friend.name}! 💧🌸`);
+    }
+
+    // =========================================================================
+    // 11. SCUDO PAUSA MINDFUL (ANTI-ASSUEFAZIONE DINAMICO)
+    // =========================================================================
+    let activeShieldApp = null;
+    let shieldCountdownInterval = null;
+    let shieldPromptIndex = 0;
+
+    const SHIELD_PROMPTS = [
+      {
+        title: 'Fermati un istante.<br/>Cosa stai cercando davvero?',
+        sub: 'Domanda sull’Intenzione: apri per curiosità o per noia?'
+      },
+      {
+        title: 'Check della Stanchezza:<br/>come si sentono i tuoi occhi?',
+        sub: 'Un capitolo di un libro rigenera; lo scrolling affatica.'
+      },
+      {
+        title: 'Respiro 4-4 Consapevole:<br/>vuoi davvero entrare ora?',
+        sub: 'Scegli intenzionalmente dove investire la tua attenzione.'
+      }
+    ];
+
+    function renderMonitoredApps() {
+      const listEl = document.getElementById('monitored-apps-list');
+      listEl.innerHTML = '';
+
+      appState.monitoredApps.forEach(app => {
+        const pct = Math.min(100, Math.round((app.used / app.limit) * 100));
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-2 py-0.5';
+        row.innerHTML = `
+          <div class="flex items-center gap-2.5 flex-1 min-w-0">
+            <span class="text-base">${app.icon}</span>
+            <div class="flex-1 min-w-0">
+              <div class="flex justify-between text-[11px] font-semibold text-muschio">
+                <span class="truncate">${app.name}</span>
+                <span class="text-testoTenue">${app.used}/${app.limit}m</span>
+              </div>
+              <div class="w-full h-1.5 bg-cremaScuro rounded-full mt-1 overflow-hidden">
+                <div class="h-full rounded-full ${pct >= 90 ? 'bg-terracotta' : 'bg-salvia'}" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          </div>
+          <button onclick="triggerMindfulShield('${app.id}')"
+                  class="px-2 py-1 rounded-lg bg-cremaScuro/80 hover:bg-salvia hover:text-crema text-[9px] font-bold text-muschio transition shrink-0">
+            Simula apertura
+          </button>
+        `;
+        listEl.appendChild(row);
+      });
+    }
+
+    function toggleShieldMaster(checkbox) {
+      showToast(checkbox.checked ? 'Scudo Mindful attivo 🛡️' : 'Scudo Mindful disattivato');
+    }
+
+    function triggerMindfulShield(appId) {
+      const target = appState.monitoredApps.find(a => a.id === appId);
+      if (!target) return;
+
+      activeShieldApp = target;
+      const overlay = document.getElementById('mindful-shield-overlay');
+      const actions = document.getElementById('shield-actions');
+      const countdownEl = document.getElementById('shield-countdown');
+      const breathLabel = document.getElementById('shield-breath-label');
+
+      const prompt = SHIELD_PROMPTS[shieldPromptIndex % SHIELD_PROMPTS.length];
+      shieldPromptIndex++;
+      document.getElementById('shield-dynamic-question').innerHTML = prompt.title;
+      document.getElementById('shield-dynamic-sub').textContent = prompt.sub;
+
+      document.getElementById('shield-app-badge').textContent = `${target.icon} ${target.name}`;
+      document.getElementById('shield-proceed-app-name').textContent = target.name;
+
+      actions.classList.add('opacity-40', 'pointer-events-none');
+      let sec = 5;
+      countdownEl.textContent = sec;
+      breathLabel.textContent = 'Inspira...';
+      overlay.classList.remove('hidden');
+      playChimeFeedback(396);
+
+      clearInterval(shieldCountdownInterval);
+      shieldCountdownInterval = setInterval(() => {
+        sec--;
+        if (sec > 0) {
+          countdownEl.textContent = sec;
+          if (sec <= 2) breathLabel.textContent = 'Espira...';
+        } else {
+          clearInterval(shieldCountdownInterval);
+          countdownEl.textContent = '✓';
+          breathLabel.textContent = 'Scegli';
+          actions.classList.remove('opacity-40', 'pointer-events-none');
+        }
+      }, 1000);
+    }
+
+    function resolveShield(choice) {
+      clearInterval(shieldCountdownInterval);
+      document.getElementById('mindful-shield-overlay').classList.add('hidden');
+      appState.interceptionsToday += 1;
+
+      if (choice === 'book') {
+        addPauseMinutesToBiome(15, `📖 Scudo: scelto Libro`);
+        const readingNavBtn = document.querySelectorAll('.nav-btn')[2];
+        switchTab('lettura', readingNavBtn);
+      } else if (choice === 'garden') {
+        addPauseMinutesToBiome(15, `🛡️ Evitato ${activeShieldApp.name}`);
+        const gardenNavBtn = document.querySelectorAll('.nav-btn')[0];
+        switchTab('giardino', gardenNavBtn);
+      } else {
+        if (activeShieldApp) {
+          activeShieldApp.used = Math.min(activeShieldApp.limit + 10, activeShieldApp.used + 5);
+          renderMonitoredApps();
+        }
+        saveState();
+        updateAllUI();
+        showToast(`Sessione intenzionale di 5 min su ${activeShieldApp.name}`, '⏳');
+      }
+    }
+
+    function activateSleepMode() {
+      const btn = document.getElementById('sleep-mode-btn');
+      btn.textContent = 'Attivo ✓';
+      btn.classList.add('bg-salvia');
+      timeOverridePhase = 'notte';
+      applyCircadianAndWeather();
+      startSoundscape('night');
+      showToast('Rifugio Serale attivato: notte stellata e suoni della notte 🌙');
+    }
+
+    // =========================================================================
+    // 12. GRAFICO SETTIMANALE & UMORE
+    // =========================================================================
+    function renderWeeklyChart() {
+      const chart = document.getElementById('weekly-chart');
+      chart.innerHTML = '';
+      const maxVal = Math.max(...appState.weeklyData.map(d => d.saved), 90);
+
+      appState.weeklyData.forEach((d, idx) => {
+        const heightPct = Math.max(18, Math.round((d.saved / maxVal) * 100));
+        const isToday = idx === appState.weeklyData.length - 1;
+        const barWrap = document.createElement('div');
+        barWrap.className = 'flex-1 flex flex-col items-center gap-1 h-full justify-end';
+        barWrap.innerHTML = `
+          <div class="w-full max-w-[22px] rounded-t-md ${isToday ? 'bg-terracotta' : 'bg-salvia/70'}" style="height: ${heightPct}%"></div>
+          <span class="text-[9px] font-bold ${isToday ? 'text-terracotta' : 'text-testoTenue'}">${d.day}</span>
+        `;
+        chart.appendChild(barWrap);
+      });
+    }
+
+    function logMood(score, label, emoji) {
+      appState.currentMood = { score, label, emoji };
+      saveState();
+      showToast(`Umore registrato: ${emoji} ${label}`);
+    }
+  </script>
+</body>
+</html>
